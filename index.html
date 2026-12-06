@@ -168,6 +168,7 @@ $('lf').onsubmit=async e=>{e.preventDefault();const {data,error}=await sb.auth.s
 async function start(u){
   let data=null;try{data=(await sb.from('profiles').select('*').eq('id',u.id).maybeSingle()).data}catch{}
   me=data||await IDB.get('me').catch(()=>null)||{id:u.id,nom:u.email,role:'user'};if(data){IDB.set('me',me).catch(()=>{});IDB.set('user',{id:u.id,email:u.email}).catch(()=>{})}
+  if(data)IDB.set('meAt',Date.now()).catch(()=>{});else{const at=await IDB.get('meAt').catch(()=>0);if(me.role==='admin'&&(!at||Date.now()-at>12*36e5)){me={...me,role:'user'};toast('Profil administrateur expiré : reconnectez-vous avec internet pour retrouver les droits admin',1)}}
   if(data&&data.actif===false){try{await sb.auth.signOut()}catch{}return toast("Compte désactivé : contactez l'administrateur",1)}
   QUEUE=(await IDB.get('queue').catch(()=>null))||[];
   $('login').hidden=true;$('app').hidden=false;document.body.classList.toggle('admin',isAdmin());
@@ -200,7 +201,7 @@ function dd(){const l=articles.filter(x=>match((x.reference||'')+' '+x.designati
   $('dda').innerHTML=l.map(x=>`<div class="di" data-act="pickA" data-id="${x.id}"><span><b>${esc(x.designation)}</b><br><small>${esc(x.reference)} · stock ${stk(x)}</small></span><span class="pr">${fmt(x.prix_vente)}</span></div>`).join('')||'<div class="di">Aucun résultat</div>';$('dda').hidden=false}
 const dispo=p=>(articles.find(a=>a.id===p.id)?.stock||0)+(old[p.id]||0);
 function cart(){
-  $('cart').innerHTML=panier.map((p,i)=>`<div class="pi"><div class="pn"><b>${esc(p.designation)}</b><small>${esc(p.reference)} · <span class="${p.qte>dispo(p)?'neg':''}">stock ${r3(dispo(p))}</span></small></div><button class="q" data-act="dec" data-i="${i}">−</button><input type="number" min="0.001" step="any" value="${p.qte}" data-q="${i}"><button class="q" data-act="inc" data-i="${i}">+</button><input class="pp" type="number" step="0.001" value="${p.prix}" data-p="${i}"><span class="pr">${fmt(p.prix*p.qte)}</span><button class="btn r sm" data-act="rm" data-i="${i}">✕</button></div>`).join('');
+  $('cart').innerHTML=panier.map((p,i)=>`<div class="pi"><div class="pn"><b>${esc(p.designation)}</b><small>${esc(p.reference)} · <span class="${p.qte>dispo(p)?'neg':''}">stock ${r3(dispo(p))}</span></small></div><button class="q" data-act="dec" data-i="${i}">−</button><input type="number" min="0.001" step="any" value="${p.qte}" data-q="${i}"><button class="q" data-act="inc" data-i="${i}">+</button><input class="pp" type="number" step="0.001" value="${p.prix}" data-p="${i}" ${canPrice()?'':'readonly'}><span class="pr">${fmt(p.prix*p.qte)}</span><button class="btn r sm" data-act="rm" data-i="${i}">✕</button></div>`).join('');
   const t=panier.reduce((s,p)=>s+p.prix*p.qte,0),m=panier.reduce((s,p)=>s+(p.prix-p.pa)*p.qte,0);
   $('total').textContent=fmt(t);$('ttop').textContent='Total : '+fmt(t);$('mg').textContent='Marge : '+fmt(m);$('vbtn').disabled=!panier.length;
   $('vbtn').textContent=editId?'💾 Enregistrer la modification':'✅ Valider et imprimer le ticket';
@@ -218,6 +219,7 @@ async function valider(){
     const modif=!!editId;toast(modif?'BL modifié, stock ajusté':'BL enregistré, stock mis à jour');reset();await loadAll();go('hist');if(!modif)tick(b)}
   catch(e){if(!editId&&isNet(e))return offlineSale(p);toast(editId&&isNet(e)?'Modification impossible hors ligne':e.message,1);cart()}}
 let LC='';async function loadLC(){if(me.mode_stock!=='camion')return;try{LC=(await rd(sb.from('inventaires_vendeur').select('created_at').order('created_at',{ascending:false}).limit(1)))[0]?.created_at||''}catch{}}
+const canPrice=()=>isAdmin()||!!me?.prix_libre;
 const canEdit=c=>isAdmin()||(me.mode_stock==='camion'&&c.vendeur_id===me.id&&!c.pending&&(!LC||c.created_at>LC));
 function editBL(d){const b=bls.find(x=>x.id===d.id);if(b.pending||!navigator.onLine)return toast('Modification impossible : BL non synchronisé ou hors ligne',1);editId=b.id;old={};panier=b.lignes.map(l=>{old[l.id]=l.qte;return {id:l.id,reference:l.reference,designation:l.designation,prix:l.prix,pa:l.pa,qte:l.qte}});
   $('cl').value=b.client||'';$('mp').value=b.mode_paiement||'especes';$('notes').value=b.notes||'';go('cmd');cinfo();cart()}
@@ -636,14 +638,15 @@ function usrForm(u){const n=!u,tabs=u?.onglets||defTabs(u?.mode_stock);
   +`<div class="fg"><label>${n?'Mot de passe (6 caractères min.)':'Nouveau mot de passe (vide = inchangé)'}</label><input id="u_p" type="password" autocomplete="new-password"></div>
   <div class="fg"><label>Droits</label><select id="u_r" ${u?.id===me.id?'disabled':''}><option value="user">Utilisateur (onglets choisis)</option><option value="admin">Administrateur (tout)</option></select></div>
   <div class="fg"><label>Stock de vente</label><select id="u_m"><option value="central">🏬 Stock central</option><option value="camion">🚚 Chargement (ne vend que ce qui lui est envoyé)</option></select></div>
+  <div class="fg"><label><input type="checkbox" id="u_pl" ${u?.prix_libre?'checked':''}> Peut modifier les prix de vente</label></div>
   <div class="fg"><label>Onglets autorisés (utilisateur)</label><div class="bar">${Object.entries(TABS).map(([k,v])=>`<label><input type="checkbox" class="u_t" value="${k}" ${tabs.includes(k)?'checked':''}> ${v}</label>`).join('')}</div></div>`
   +(n?'':`<div class="fg"><label><input type="checkbox" id="u_a" ${u.actif===false?'':'checked'} ${u.id===me.id?'disabled':''}> Compte actif</label></div>${u.id===me.id?'':`<button class="btn r sm" data-act="usrdel" data-id="${u.id}">🗑️ Supprimer ce compte</button>`}`)}
 function usrOpen(u){modal(u?"✏️ Modifier l'utilisateur":'➕ Nouvel utilisateur',usrForm(u),async()=>{
   const g=id=>$(id)?.value.trim(),o=[...document.querySelectorAll('.u_t:checked')].map(x=>x.value),role=$('u_r').value,ms=$('u_m').value,pw=g('u_p');
   try{if(!u){if(!g('u_n')||!g('u_e')||pw.length<6)return toast('Nom, email et mot de passe (6 caractères min.) obligatoires',1);
-      await FN({action:'create',nom:g('u_n'),email:g('u_e'),password:pw,role,mode_stock:ms,onglets:o})}
+      await FN({action:'create',nom:g('u_n'),email:g('u_e'),password:pw,role,mode_stock:ms,onglets:o,prix_libre:$('u_pl').checked})}
     else{if(pw&&pw.length<6)return toast('Mot de passe : 6 caractères minimum',1);
-      const {error}=await sb.from('profiles').update({role:u.id===me.id?u.role:role,mode_stock:ms,onglets:o}).eq('id',u.id);if(error)throw error;
+      const {error}=await sb.from('profiles').update({role:u.id===me.id?u.role:role,mode_stock:ms,onglets:o,prix_libre:$('u_pl').checked}).eq('id',u.id);if(error)throw error;
       if(pw)await FN({action:'password',id:u.id,password:pw});
       if(u.id!==me.id&&$('u_a').checked!==(u.actif!==false))await FN({action:'active',id:u.id,actif:$('u_a').checked})}
     closeModal();toast('Utilisateur enregistré');loadUsers()}catch(e){toast(e.message,1)}});
@@ -711,9 +714,7 @@ Object.assign(A,{
   cgsend:async()=>{const v=$('cg_v').value,L=CG.filter(l=>l.qte>0).map(l=>({id:l.id,qte:l.qte}));if(!v)return toast('Choisissez un vendeur',1);if(!L.length)return toast('Ajoutez au moins un article',1);
     if(!confirm('Envoyer ce chargement ? Le stock central sera diminué.'))return;
     try{const c=await rd(sb.rpc('creer_chargement',{p:{id:CGID||(CGID=uid()),vendeur_id:v,note:$('cg_n').value.trim(),lignes:L}}));CG=[];CGID=null;$('cg_n').value='';toast('Chargement '+c.numero+' envoyé');await loadAll();chgLoad()}catch(e){toast(e.message,1)}},
-  cginv:async d=>{const since=IV.find(i=>i.vendeur_id===d.v)?.created_at||'1970-01-01T00:00:00Z';
-    try{const rg=await rd(sb.from('reglements').select('montant,mode').eq('vendeur_id',d.v).gt('created_at',since)),bs=bls.filter(b=>b.vendeur_id===d.v&&b.created_at>since),m=k=>S(bs.filter(b=>b.mode_paiement===k),b=>Number(b.total)),g=k=>S(rg.filter(r=>r.mode===k),r=>Number(r.montant));
-      IVV=d.v;IC=[];IVID=uid();IVX={n:bs.length,e:m('especes')+g('especes'),c:m('cheque')+g('cheque'),k:m('credit')};$('iv_ce').value='';$('iv_cc').value='';$('iv_n').value='';ivRender();$('cg_iv').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('iv_q').focus(),300)}catch(e){toast(e.message,1)}},
+  cginv:async d=>{try{const X=await rd(sb.rpc('apercu_cloture',{p_vendeur:d.v}));IVV=d.v;IC=[];IVID=uid();IVX={n:X.n,e:X.especes,c:X.cheque,k:X.credit};$('iv_ce').value='';$('iv_cc').value='';$('iv_n').value='';ivRender();$('cg_iv').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('iv_q').focus(),300)}catch(e){toast(e.message,1)}},
   ivvalid:async()=>{const v=VND.find(x=>x.id===IVV),st=SV.filter(s=>s.vendeur_id===IVV&&s.qte>0),un=st.filter(s=>!IC.some(c=>c.id===s.article_id)).length,ce=parseFloat($('iv_ce').value),cc=parseFloat($('iv_cc').value);
     if(isNaN(ce)||isNaN(cc))return toast('Saisissez les espèces et les chèques remis (0 si aucun)',1);
     if(!confirm('Clôturer la journée de '+v.nom+' ?'+(un?'\n'+un+' article(s) non pointé(s) seront comptés 0.':'')+'\nLe reste compté retourne au stock central.'))return;
