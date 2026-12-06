@@ -210,6 +210,7 @@ function pickA(d){$('aq').value='';$('dda').hidden=true;addLine(articles.find(x=
 function reset(){panier=[];editId=null;old={};$('cl').value='';$('mp').value='especes';$('notes').value='';cinfo();cart()}
 async function valider(){
   const L=panier.map(p=>({id:p.id,reference:p.reference,designation:p.designation,qte:p.qte,prix:p.prix,pa:p.pa,total:r3(p.prix*p.qte)}));
+  if(L.some(l=>!(l.qte>0)||!isFinite(l.qte)||l.qte>1e6||!(l.prix>=0)||!isFinite(l.prix)||l.prix>1e7))return toast('Quantité ou prix invalide',1);
   if(L.some(p=>p.qte>dispo(p))){if(me.mode_stock==='camion')return toast('Quantité supérieure à votre chargement',1);if(!confirm('Stock insuffisant pour certains articles. Continuer quand même ?'))return}
   const p={id:editId?undefined:uid(),client:$('cl').value.trim(),mode:$('mp').value,vendeur:me.nom,notes:$('notes').value.trim(),lignes:L};
   if(p.mode==='credit'&&!p.client)return toast('Indiquez le client pour une vente à crédit',1);$('vbtn').disabled=true;
@@ -632,7 +633,7 @@ async function loadUsers(){try{USERS=await rd(sb.from('profiles').select('*').or
   $('usr').innerHTML='<div class="bar"><button class="btn g" data-act="usrnew">➕ Nouvel utilisateur</button></div>'+table(['Nom','Email','Rôle','Stock','Onglets',''],USERS.map(x=>`<tr><td><b>${esc(x.nom)}</b>${x.actif===false?' <small class="neg">désactivé</small>':''}</td><td>${esc(x.email)}</td><td>${x.role==='admin'?'Admin':'Utilisateur'}</td><td>${x.mode_stock==='camion'?'🚚 Chargement':'🏬 Central'}</td><td>${x.role==='admin'?'Tous':esc((x.onglets||defTabs(x.mode_stock)).map(t=>TABS[t]).join(' '))}</td><td><button class="btn s sm" data-act="usredit" data-id="${x.id}">✏️</button></td></tr>`))}catch(e){toast(e.message,1)}}
 function usrForm(u){const n=!u,tabs=u?.onglets||defTabs(u?.mode_stock);
   return (n?'<div class="fg"><label>Nom</label><input id="u_n"></div><div class="fg"><label>Email</label><input id="u_e" type="email"></div>':`<p><b>${esc(u.nom)}</b> — ${esc(u.email)}</p>`)
-  +`<div class="fg"><label>${n?'Mot de passe (6 caractères min.)':'Nouveau mot de passe (vide = inchangé)'}</label><input id="u_p" autocomplete="off"></div>
+  +`<div class="fg"><label>${n?'Mot de passe (6 caractères min.)':'Nouveau mot de passe (vide = inchangé)'}</label><input id="u_p" type="password" autocomplete="new-password"></div>
   <div class="fg"><label>Droits</label><select id="u_r" ${u?.id===me.id?'disabled':''}><option value="user">Utilisateur (onglets choisis)</option><option value="admin">Administrateur (tout)</option></select></div>
   <div class="fg"><label>Stock de vente</label><select id="u_m"><option value="central">🏬 Stock central</option><option value="camion">🚚 Chargement (ne vend que ce qui lui est envoyé)</option></select></div>
   <div class="fg"><label>Onglets autorisés (utilisateur)</label><div class="bar">${Object.entries(TABS).map(([k,v])=>`<label><input type="checkbox" class="u_t" value="${k}" ${tabs.includes(k)?'checked':''}> ${v}</label>`).join('')}</div></div>`
@@ -649,7 +650,7 @@ function usrOpen(u){modal(u?"✏️ Modifier l'utilisateur":'➕ Nouvel utilisat
   $('u_r').value=u?.role||'user';$('u_m').value=u?.mode_stock||'central'}
 async function usrDel(id){if(!confirm('Supprimer définitivement ce compte ?'))return;try{await FN({action:'delete',id});closeModal();toast('Compte supprimé');loadUsers()}catch(e){toast(e.message,1)}}
 
-let CG=[],SV=[],CH=[],IV=[],VND=[],IVV=null,IC=[],IVX={};
+let CG=[],SV=[],CH=[],IV=[],VND=[],IVV=null,IC=[],IVX={},CGID=null,IVID=null;
 const artLbl=a=>(a.reference?a.reference+' — ':'')+(a.designation||'');
 const lnm=l=>(l.reference?l.reference+' — ':'')+l.designation;
 const nmA=id=>articles.find(x=>x.id===id)||{};
@@ -704,19 +705,21 @@ document.addEventListener('keydown',e=>{const t=e.target.dataset;if(e.key==='Ent
 Object.assign(A,{
   usrnew:()=>usrOpen(),usredit:d=>usrOpen(USERS.find(x=>x.id===d.id)),usrdel:d=>usrDel(d.id),
   cgpick:d=>{cgPick(nmA(d.id));$('cg_q').value='';$('cg_dd').hidden=true},cginc:d=>{CG[d.i].qte++;chgRender()},cgdec:d=>{CG[d.i].qte=Math.max(0,CG[d.i].qte-1);chgRender()},cgdel:d=>{CG.splice(+d.i,1);chgRender()},
-  ivpick:d=>{ivPick(nmA(d.id));$('iv_q').value='';$('iv_dd').hidden=true},icinc:d=>{IC[d.i].qte++;ivRender()},icdec:d=>{IC[d.i].qte=Math.max(0,IC[d.i].qte-1);ivRender()},icrm:d=>{IC.splice(+d.i,1);ivRender()},ivcancel:()=>{IVV=null;IC=[];ivRender()},
+  ivpick:d=>{ivPick(nmA(d.id));$('iv_q').value='';$('iv_dd').hidden=true},icinc:d=>{IC[d.i].qte++;ivRender()},icdec:d=>{IC[d.i].qte=Math.max(0,IC[d.i].qte-1);ivRender()},icrm:d=>{IC.splice(+d.i,1);ivRender()},ivcancel:()=>{IVV=null;IC=[];IVID=null;ivRender()},
   cgview:d=>{const c=CH.find(x=>x.id===d.id);modal('Bon '+c.numero+' — '+c.vendeur,table(['Article','Qté'],c.lignes.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.qte)}</td></tr>`))+(c.note?`<p class="mut">${esc(c.note)}</p>`:''),closeModal)},
   ivview:d=>{const i=IV.find(x=>x.id===d.id);modal('Clôture — '+i.vendeur,ivHtml(i),closeModal)},
   cgsend:async()=>{const v=$('cg_v').value,L=CG.filter(l=>l.qte>0).map(l=>({id:l.id,qte:l.qte}));if(!v)return toast('Choisissez un vendeur',1);if(!L.length)return toast('Ajoutez au moins un article',1);
     if(!confirm('Envoyer ce chargement ? Le stock central sera diminué.'))return;
-    try{const c=await rd(sb.rpc('creer_chargement',{p:{vendeur_id:v,note:$('cg_n').value.trim(),lignes:L}}));CG=[];$('cg_n').value='';toast('Chargement '+c.numero+' envoyé');await loadAll();chgLoad()}catch(e){toast(e.message,1)}},
+    try{const c=await rd(sb.rpc('creer_chargement',{p:{id:CGID||(CGID=uid()),vendeur_id:v,note:$('cg_n').value.trim(),lignes:L}}));CG=[];CGID=null;$('cg_n').value='';toast('Chargement '+c.numero+' envoyé');await loadAll();chgLoad()}catch(e){toast(e.message,1)}},
   cginv:async d=>{const since=IV.find(i=>i.vendeur_id===d.v)?.created_at||'1970-01-01T00:00:00Z';
     try{const rg=await rd(sb.from('reglements').select('montant,mode').eq('vendeur_id',d.v).gt('created_at',since)),bs=bls.filter(b=>b.vendeur_id===d.v&&b.created_at>since),m=k=>S(bs.filter(b=>b.mode_paiement===k),b=>Number(b.total)),g=k=>S(rg.filter(r=>r.mode===k),r=>Number(r.montant));
-      IVV=d.v;IC=[];IVX={n:bs.length,e:m('especes')+g('especes'),c:m('cheque')+g('cheque'),k:m('credit')};$('iv_ce').value='';$('iv_cc').value='';$('iv_n').value='';ivRender();$('cg_iv').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('iv_q').focus(),300)}catch(e){toast(e.message,1)}},
+      IVV=d.v;IC=[];IVID=uid();IVX={n:bs.length,e:m('especes')+g('especes'),c:m('cheque')+g('cheque'),k:m('credit')};$('iv_ce').value='';$('iv_cc').value='';$('iv_n').value='';ivRender();$('cg_iv').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('iv_q').focus(),300)}catch(e){toast(e.message,1)}},
   ivvalid:async()=>{const v=VND.find(x=>x.id===IVV),st=SV.filter(s=>s.vendeur_id===IVV&&s.qte>0),un=st.filter(s=>!IC.some(c=>c.id===s.article_id)).length,ce=parseFloat($('iv_ce').value),cc=parseFloat($('iv_cc').value);
     if(isNaN(ce)||isNaN(cc))return toast('Saisissez les espèces et les chèques remis (0 si aucun)',1);
     if(!confirm('Clôturer la journée de '+v.nom+' ?'+(un?'\n'+un+' article(s) non pointé(s) seront comptés 0.':'')+'\nLe reste compté retourne au stock central.'))return;
-    try{const r=await rd(sb.rpc('inventaire_vendeur',{p:{vendeur_id:IVV,note:$('iv_n').value.trim(),caisse:{especes:ce,cheque:cc},lignes:st.map(s=>({id:s.article_id,compte:IC.find(c=>c.id===s.article_id)?.qte||0}))}}));
-      IVV=null;IC=[];modal('Clôture enregistrée — '+v.nom,ivHtml(r),closeModal);await loadAll();chgLoad()}catch(e){toast(e.message,1)}}
+    try{const r=await rd(sb.rpc('inventaire_vendeur',{p:{id:IVID||(IVID=uid()),vendeur_id:IVV,note:$('iv_n').value.trim(),caisse:{especes:ce,cheque:cc},lignes:st.map(s=>({id:s.article_id,compte:IC.find(c=>c.id===s.article_id)?.qte||0}))}}));
+      IVV=null;IC=[];IVID=null;modal('Clôture enregistrée — '+v.nom,ivHtml(r),closeModal);await loadAll();chgLoad()}catch(e){toast(e.message,1)}}
 });
+const lockAct=(n,fn)=>async(...a)=>{const bs=[...document.querySelectorAll('[data-act="'+n+'"]')];if(bs[0]?.disabled)return;bs.forEach(b=>b.disabled=true);try{return await fn(...a)}finally{bs.forEach(b=>b.disabled=false)}};
+A.cgsend=lockAct('cgsend',A.cgsend);A.ivvalid=lockAct('ivvalid',A.ivvalid);
 </script></body></html>
