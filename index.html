@@ -1,58 +1,196 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BJJM-solution</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BJJM"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#1e2d3d">
+<meta name="theme-color" content="#142230">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<style>
+<style data-stitch-css-vh="20435384c119d611===
+:root{--marine:#142230;--marine-2:#1e3246;--emerald:#046c4e;--emerald-h:#03543f;--mint:#34d399;--emerald-bg:#ecfdf5;--bg:#f5f7fa;--card:#ffffff;--ink:#142230;--muted:#526071;--line:#dde3ea;--danger:#dc2626;--danger-bg:#fef2f2}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
-body{font-family:system-ui,sans-serif;background:#f0f2f5;color:#1e2d3d}
+body{font-family:&#39;Inter&#39;,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
 body:not(.admin) .adm{display:none!important}
-.topnav{background:#1e2d3d;display:flex;align-items:center;gap:4px;padding:0 10px;height:52px;overflow-x:auto;position:sticky;top:0;z-index:100}
-.topnav b{color:#2ecc71;margin-right:8px}#who{font-size:12px;color:#8899aa;white-space:nowrap;margin-left:auto}
-.nb{background:none;border:0;color:#9ab;padding:7px 11px;border-radius:8px;font-size:12px;cursor:pointer;white-space:nowrap}.nb.on{background:#2ecc71;color:#1e2d3d;font-weight:600}
-.page{display:none;padding:14px;max-width:960px;margin:auto}.page.on{display:block}
-.card{background:#fff;border-radius:12px;box-shadow:0 1px 4px #0001;margin-bottom:12px;padding:14px}.card h3{font-size:14px;margin-bottom:10px}
-.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.bar h3{margin:0;flex:1}
-input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;border-radius:8px;font:inherit;font-size:13px;background:#fff}input:focus,textarea:focus,select:focus{outline:0;border-color:#2ecc71}
-.btn{padding:7px 12px;border:0;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}.btn:disabled{opacity:.5}
-.g{background:#2ecc71;color:#fff}.s{background:#eef1f4}.r{background:#fee2e2;color:#dc2626}.sm{padding:4px 8px;font-size:12px}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}th{background:#f8f9fa;padding:8px;text-align:left;font-size:11px;color:#89a}td{padding:8px;border-top:1px solid #f0f2f5;font-size:13px}
-.mono{font-family:monospace;font-size:12px}.pr{color:#27ae60;font-weight:600;white-space:nowrap}.nw{white-space:nowrap}.mut{color:#999;font-size:12px;padding:8px}.neg{color:#dc2626;font-weight:600}
-.dd-wrap{position:relative}.dd{position:absolute;left:0;right:0;top:100%;z-index:50;background:#fff;border:1.5px solid #2ecc71;border-radius:8px;max-height:260px;overflow:auto;box-shadow:0 8px 24px #0003}
-.di{padding:9px 12px;border-top:1px solid #f3f3f3;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:13px}.di:hover{background:#f0fdf4}
-.pi{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:#f8f9fa;border-radius:8px;padding:8px 10px;margin-bottom:6px}.pn{flex:1;min-width:140px;font-size:13px}.pn small{display:block;color:#999}.pi input{width:62px;text-align:center}.pi input.pp{width:80px}
-.q{width:28px;height:28px;border:0;border-radius:6px;background:#2ecc71;color:#fff;font-weight:700;cursor:pointer}
-.tot{background:#1e2d3d;color:#2ecc71;border-radius:12px;padding:14px;font-size:18px;font-weight:700;display:flex;justify-content:space-between}
-.overlay{position:fixed;inset:0;background:#0006;z-index:500;display:flex;align-items:center;justify-content:center;padding:12px}
-.modal{background:#fff;border-radius:14px;width:100%;max-width:480px;max-height:90vh;overflow:auto;padding:18px}.modal h3{margin-bottom:12px}
-.mf{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.fg{margin-bottom:10px}.fg label{display:block;font-size:11px;font-weight:600;margin-bottom:3px;color:#567}
-#login{max-width:340px;margin:12vh auto;padding:0 16px}
-.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.kp div{background:#f8f9fa;border-radius:8px;padding:8px 10px;font-size:11px;color:#89a}.kp b{display:block;font-size:15px;color:#1e2d3d}
-.bar label{font-size:12px;display:flex;align-items:center;gap:4px}
+h1,h2,h3,.tot,.kp b{font-family:&#39;Space Grotesk&#39;,&#39;Inter&#39;,sans-serif}
+
+/* Top navigation */
+.topnav{background:var(--marine);display:flex;align-items:center;gap:6px;padding:0 16px;height:60px;overflow-x:auto;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav b{color:var(--mint);font-family:&#39;Space Grotesk&#39;,sans-serif;font-size:16px;letter-spacing:-.02em;margin-right:10px;white-space:nowrap}
+#who{font-size:12px;color:#94a3b8;white-space:nowrap;margin-left:auto;padding:0 6px}
+.nb{background:transparent;border:0;color:#cbd5e1;padding:8px 12px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .12s ease,color .12s ease}
+.nb:hover{background:var(--marine-2);color:#fff}
+.nb.on{background:var(--emerald);color:#fff;font-weight:600}
+
+/* Pages &amp; Cards */
+.page{display:none;padding:20px 16px 36px;max-width:1040px;margin:auto}.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(20,34,48,.04);margin-bottom:14px;padding:18px}
+.card h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar h3{margin:0;flex:1}
+
+/* Form controls */
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#f8fafc;color:var(--ink);transition:border-color .12s ease,background .12s ease,box-shadow .12s ease}
+input:focus,textarea:focus,select:focus{outline:0;background:#fff;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(4,108,78,.12)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;transition:background .12s ease,transform .08s ease,opacity .12s ease}
+.btn:active:not(:disabled){transform:scale(.98)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.g{background:var(--emerald);color:#fff}.g:hover:not(:disabled){background:var(--emerald-h)}
+.s{background:#f1f5f9;color:var(--ink);border:1px solid var(--line)}.s:hover:not(:disabled){background:#e2e8f0}
+.r{background:var(--danger-bg);color:var(--danger)}.r:hover:not(:disabled){background:#fee2e2}
+.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+
+/* Tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse}
+th{background:#f8fafc;padding:10px 12px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-top:1px solid #f1f5f9;font-size:13px;vertical-align:middle}
+tr:hover td{background:#f8fafc}
+.mono{font-family:&#39;JetBrains Mono&#39;,monospace;font-size:12px}
+.pr{font-family:&#39;JetBrains Mono&#39;,monospace;color:var(--emerald);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}.mut{color:var(--muted);font-size:12px;padding:8px}.neg{color:var(--danger);font-weight:600}
+
+/* Autocomplete dropdown */
+.dd-wrap{position:relative}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:50;background:#fff;border:1.5px solid var(--emerald);border-radius:12px;max-height:280px;overflow:auto;box-shadow:0 12px 28px rgba(20,34,48,.14)}
+.di{padding:10px 14px;border-top:1px solid #f1f5f9;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}.di:first-child{border-top:0}.di:hover{background:var(--emerald-bg)}
+
+/* Cart items */
+.pi{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.pn{flex:1;min-width:150px;font-size:13px}.pn small{display:block;color:var(--muted);font-family:&#39;JetBrains Mono&#39;,monospace;font-size:11px;margin-top:2px}
+.pi input{width:64px;text-align:center;padding:6px 8px;background:#fff;font-family:&#39;JetBrains Mono&#39;,monospace;font-weight:600}
+.pi input.pp{width:88px}
+.q{width:32px;height:32px;border:0;border-radius:8px;background:var(--emerald);color:#fff;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.q:hover{background:var(--emerald-h)}
+
+/* Total bar */
+.tot{background:var(--marine);color:var(--mint);border-radius:14px;padding:16px 18px;font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 25px -5px rgba(20,34,48,.22)}
+.tot span:last-child{font-family:&#39;JetBrains Mono&#39;,monospace;color:#fff;font-variant-numeric:tabular-nums}
+
+/* Modals &amp; Overlays */
+.overlay{position:fixed;inset:0;background:rgba(20,34,48,.55);backdrop-filter:blur(3px);z-index:500;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:#fff;border-radius:16px;border:1px solid var(--line);width:100%;max-width:480px;max-height:90vh;overflow:auto;padding:20px;box-shadow:0 20px 40px rgba(20,34,48,.2)}.modal h3{margin-bottom:14px;font-size:17px}
+.mf{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.fg{margin-bottom:12px}.fg label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--muted)}
+
+/* Login screen */
+#login{max-width:380px;margin:10vh auto;padding:0 16px}
+#login .card{padding:24px;border-radius:16px;box-shadow:0 12px 30px rgba(20,34,48,.08)}
+.login-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.login-badge{width:38px;height:38px;border-radius:10px;background:var(--marine);color:var(--mint);display:flex;align-items:center;justify-content:center;font-family:&#39;Space Grotesk&#39;,sans-serif;font-weight:700;font-size:15px}
+.login-brand h3{margin:0;font-size:18px}
+
+/* KPI grid */
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:14px}
+.kp div{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.kp b{display:block;font-size:16px;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums}
+.bar label{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:500}
+
+/* Print 80mm thermal ticket */
+#tk{display:none}
+@media print{@page{size:80mm auto;margin:0}body&gt;*:not(#tk){display:none!important}body{background:#fff}
+#tk{display:block;width:100%;box-sizing:border-box;margin:0;padding:3mm 2mm;font:14px/1.35 monospace;color:#000}
+#tk h2{font-size:14px;text-align:center}#tk .c{text-align:center}#tk .r{display:flex;justify-content:space-between;gap:6px}#tk .t{font-size:15px;font-weight:700}#tk hr{border:0;border-top:1px dashed #000;margin:4px 0}}
+">
+:root{--marine:#142230;--marine-2:#1e3246;--emerald:#046c4e;--emerald-h:#03543f;--mint:#34d399;--emerald-bg:#ecfdf5;--bg:#f5f7fa;--card:#ffffff;--ink:#142230;--muted:#526071;--line:#dde3ea;--danger:#dc2626;--danger-bg:#fef2f2}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+body:not(.admin) .adm{display:none!important}
+h1,h2,h3,.tot,.kp b{font-family:'Space Grotesk','Inter',sans-serif}
+
+/* Top navigation */
+.topnav{background:var(--marine);display:flex;align-items:center;gap:6px;padding:0 16px;height:60px;overflow-x:auto;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,.08);scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav b{color:var(--mint);font-family:'Space Grotesk',sans-serif;font-size:16px;letter-spacing:-.02em;margin-right:10px;white-space:nowrap}
+#who{font-size:12px;color:#94a3b8;white-space:nowrap;margin-left:auto;padding:0 6px}
+.nb{background:transparent;border:0;color:#cbd5e1;padding:8px 12px;border-radius:10px;font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .12s ease,color .12s ease}
+.nb:hover{background:var(--marine-2);color:#fff}
+.nb.on{background:var(--emerald);color:#fff;font-weight:600}
+
+/* Pages & Cards */
+.page{display:none;padding:20px 16px 36px;max-width:1040px;margin:auto}.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(20,34,48,.04);margin-bottom:14px;padding:18px}
+.card h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:12px;letter-spacing:-.01em}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar h3{margin:0;flex:1}
+
+/* Form controls */
+input,textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#f8fafc;color:var(--ink);transition:border-color .12s ease,background .12s ease,box-shadow .12s ease}
+input:focus,textarea:focus,select:focus{outline:0;background:#fff;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(4,108,78,.12)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:0;border-radius:10px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;transition:background .12s ease,transform .08s ease,opacity .12s ease}
+.btn:active:not(:disabled){transform:scale(.98)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.g{background:var(--emerald);color:#fff}.g:hover:not(:disabled){background:var(--emerald-h)}
+.s{background:#f1f5f9;color:var(--ink);border:1px solid var(--line)}.s:hover:not(:disabled){background:#e2e8f0}
+.r{background:var(--danger-bg);color:var(--danger)}.r:hover:not(:disabled){background:#fee2e2}
+.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+
+/* Tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse}
+th{background:#f8fafc;padding:10px 12px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--line)}
+td{padding:11px 12px;border-top:1px solid #f1f5f9;font-size:13px;vertical-align:middle}
+tr:hover td{background:#f8fafc}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px}
+.pr{font-family:'JetBrains Mono',monospace;color:var(--emerald);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}.mut{color:var(--muted);font-size:12px;padding:8px}.neg{color:var(--danger);font-weight:600}
+
+/* Autocomplete dropdown */
+.dd-wrap{position:relative}
+.dd{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:50;background:#fff;border:1.5px solid var(--emerald);border-radius:12px;max-height:280px;overflow:auto;box-shadow:0 12px 28px rgba(20,34,48,.14)}
+.di{padding:10px 14px;border-top:1px solid #f1f5f9;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}.di:first-child{border-top:0}.di:hover{background:var(--emerald-bg)}
+
+/* Cart items */
+.pi{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.pn{flex:1;min-width:150px;font-size:13px}.pn small{display:block;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:2px}
+.pi input{width:64px;text-align:center;padding:6px 8px;background:#fff;font-family:'JetBrains Mono',monospace;font-weight:600}
+.pi input.pp{width:88px}
+.q{width:32px;height:32px;border:0;border-radius:8px;background:var(--emerald);color:#fff;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}.q:hover{background:var(--emerald-h)}
+
+/* Total bar */
+.tot{background:var(--marine);color:var(--mint);border-radius:14px;padding:16px 18px;font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 25px -5px rgba(20,34,48,.22)}
+.tot span:last-child{font-family:'JetBrains Mono',monospace;color:#fff;font-variant-numeric:tabular-nums}
+
+/* Modals & Overlays */
+.overlay{position:fixed;inset:0;background:rgba(20,34,48,.55);backdrop-filter:blur(3px);z-index:500;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:#fff;border-radius:16px;border:1px solid var(--line);width:100%;max-width:480px;max-height:921px;overflow:auto;padding:20px;box-shadow:0 20px 40px rgba(20,34,48,.2)}.modal h3{margin-bottom:14px;font-size:17px}
+.mf{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.fg{margin-bottom:12px}.fg label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--muted)}
+
+/* Login screen */
+#login{max-width:380px;margin:102px auto;padding:0 16px}
+#login .card{padding:24px;border-radius:16px;box-shadow:0 12px 30px rgba(20,34,48,.08)}
+.login-brand{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.login-badge{width:38px;height:38px;border-radius:10px;background:var(--marine);color:var(--mint);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px}
+.login-brand h3{margin:0;font-size:18px}
+
+/* KPI grid */
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin-bottom:14px}
+.kp div{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.kp b{display:block;font-size:16px;color:var(--ink);margin-top:4px;font-variant-numeric:tabular-nums}
+.bar label{font-size:12px;display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:500}
+
+/* Print 80mm thermal ticket */
 #tk{display:none}
 @media print{@page{size:80mm auto;margin:0}body>*:not(#tk){display:none!important}body{background:#fff}
 #tk{display:block;width:100%;box-sizing:border-box;margin:0;padding:3mm 2mm;font:14px/1.35 monospace;color:#000}
 #tk h2{font-size:14px;text-align:center}#tk .c{text-align:center}#tk .r{display:flex;justify-content:space-between;gap:6px}#tk .t{font-size:15px;font-weight:700}#tk hr{border:0;border-top:1px dashed #000;margin:4px 0}}
 </style></head><body>
 
-<div id="login"><div class="card"><h3>🧾 BJJM-solution — Connexion</h3>
+<div id="login"><div class="card"><div class="login-brand"><div class="login-badge">BJ</div><div><h3>BJJM-solution</h3><p class="mut" style="padding:0">Connexion à votre espace</p></div></div>
 <form id="lf"><div class="fg"><label>Email</label><input id="le" type="email" required autocomplete="username"></div>
 <div class="fg"><label>Mot de passe</label><input id="lp" type="password" required autocomplete="current-password"></div>
-<button class="btn g" style="width:100%">Se connecter</button></form></div></div>
+<button class="btn g" style="width:100%;padding:11px;margin-top:4px">Se connecter</button></form></div></div>
 
 <div id="app" hidden>
 <div class="topnav"><b>🧾 BJJM</b>
 <button class="nb" data-go="cmd">➕ Vente</button><button class="nb" data-go="hist">📋 BL</button><button class="nb" data-go="art">📦 Articles</button><button class="nb" data-go="cli">👥 Clients</button><button class="nb" data-go="jr">📒 Journal</button><button class="nb" data-go="chg">🚚 Chargement</button><button class="nb adm" data-go="stk">📲 Stock</button><button class="nb adm" data-go="usr">⚙️ Admin</button>
-<span id="who"></span><button class="nb" id="inst" data-act="install" hidden>📲 Installer</button><button class="nb" id="net" data-act="sync" title="État du réseau — toucher pour synchroniser">🟢 En ligne</button><button class="nb" id="btb" data-act="btpair" title="Connecter l'imprimante Bluetooth">🖨️</button><button class="nb" data-act="refresh">🔄</button><button class="nb" data-act="logout">Quitter</button></div>
+<span id="who"></span><button class="nb" id="inst" data-act="install" hidden>📲 Installer</button><button class="nb" id="net" data-act="sync" title="État du réseau — toucher pour synchroniser">🟢 En ligne</button><button class="nb" id="btb" data-act="btpair" title="Connecter l&#39;imprimante Bluetooth">🖨️</button><button class="nb" data-act="refresh">🔄</button><button class="nb" data-act="logout">Quitter</button></div>
 
 <div id="p_cmd" class="page">
 <div id="eb" class="card" hidden style="background:#fef3c7"><div class="bar" style="margin:0"><h3 id="et"></h3><button class="btn s sm" data-act="cancel">Annuler la modification</button></div></div>
@@ -64,7 +202,7 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 <div class="adm mut" id="mg"></div>
 <button id="vbtn" class="btn g" style="width:100%;margin-top:10px;padding:13px" data-act="valider" disabled></button></div>
 
-<div id="p_hist" class="page"><div class="card"><div class="bar"><h3>📋 Bons de livraison</h3><input id="hs" placeholder="🔍 N°, client, vendeur…" style="width:200px"><select id="tsz" style="width:auto" title="Taille du texte du ticket"><option value="12">Ticket : texte petit</option><option value="14">Ticket : texte normal</option><option value="16">Ticket : texte grand</option><option value="18">Ticket : texte très grand</option></select><select id="pw" style="width:auto" title="Largeur du ticket (Bluetooth direct et RawBT)"><option value="48">Largeur : 48 car. (80 mm)</option><option value="42">Largeur : 42 car.</option><option value="32">Largeur : 32 car. (58 mm)</option></select><select id="pm" style="width:auto" title="Mode d'impression"><option value="web">Impression : navigateur</option><option value="rawbt">Impression : RawBT (ESC/POS)</option></select></div><div id="hist"></div></div></div>
+<div id="p_hist" class="page"><div class="card"><div class="bar"><h3>📋 Bons de livraison</h3><input id="hs" placeholder="🔍 N°, client, vendeur…" style="width:200px"><select id="tsz" style="width:auto" title="Taille du texte du ticket"><option value="12">Ticket : texte petit</option><option value="14">Ticket : texte normal</option><option value="16">Ticket : texte grand</option><option value="18">Ticket : texte très grand</option></select><select id="pw" style="width:auto" title="Largeur du ticket (Bluetooth direct et RawBT)"><option value="48">Largeur : 48 car. (80 mm)</option><option value="42">Largeur : 42 car.</option><option value="32">Largeur : 32 car. (58 mm)</option></select><select id="pm" style="width:auto" title="Mode d&#39;impression"><option value="web">Impression : navigateur</option><option value="rawbt">Impression : RawBT (ESC/POS)</option></select></div><div id="hist"></div></div></div>
 
 <div id="p_art" class="page"><div class="card"><div class="bar"><h3>📦 Articles <small id="ac"></small></h3><input id="as" placeholder="🔍 Réf. ou désignation…" style="width:200px"><button class="btn s sm" data-act="scan" data-t="as" title="Scanner un code">📷</button>
 <button class="btn s sm adm" data-act="gostk">📲 Entrée de stock</button><button class="btn s sm adm" data-act="xl" data-t="articles">📤 Excel</button><button class="btn s sm adm" data-act="imp" data-t="articles">📥 Importer</button><button class="btn g sm adm" data-act="add">➕ Nouveau</button></div><div id="art"></div><div class="adm" style="margin-top:12px"><button class="btn r sm adm" data-act="delAll" data-t="articles">🗑️ Supprimer tous les articles</button></div></div></div>
@@ -73,26 +211,28 @@ input,textarea,select{width:100%;padding:8px 10px;border:1.5px solid #e0e5ea;bor
 <button class="btn s sm" data-act="rp" data-d="all">Tout</button><button class="btn s sm" data-act="rp" data-d="m">Ce mois</button><button class="btn s sm" data-act="rp" data-d="30">30 jours</button><button class="btn s sm" data-act="rp" data-d="y">Cette année</button></div>
 <div class="bar"><button class="btn g sm" data-act="rpdf">📄 PDF</button><button class="btn g sm" data-act="rsend">💬 Envoyer</button><button class="btn s sm" data-act="rtk">🖨️ Ticket</button></div><div id="rel"></div></div></div>
 <div id="p_stk" class="page"><div class="card"><h3>📲 Entrée de stock (type PDA)</h3>
-<select id="smode"><option value="ajout">➕ Entrée de stock : les quantités s'ajoutent au stock</option><option value="inventaire">📋 Inventaire : les quantités remplacent le stock</option></select>
+<select id="smode"><option value="ajout">➕ Entrée de stock : les quantités s&#39;ajoutent au stock</option><option value="inventaire">📋 Inventaire : les quantités remplacent le stock</option></select>
 <div style="display:flex;gap:6px;margin-top:8px"><div class="dd-wrap" style="flex:1"><input id="sq" placeholder="Scannez, ou cherchez par référence / désignation…" autocomplete="off"><div id="ddq" class="dd" hidden></div></div><button class="btn g" data-act="scan" data-t="stk" title="Scanner avec la caméra">📷</button></div>
-<p class="mut">Un scan cherche le code dans la référence (même partiellement). Vous pouvez aussi taper pour chercher par référence ou désignation, puis choisir l'article. Un scan ferme la caméra, ajoute l'article et vous place sur la quantité à saisir (Entrée pour revenir au scan suivant). Le stock n'est modifié qu'à la validation.</p>
+<p class="mut">Un scan cherche le code dans la référence (même partiellement). Vous pouvez aussi taper pour chercher par référence ou désignation, puis choisir l&#39;article. Un scan ferme la caméra, ajoute l&#39;article et vous place sur la quantité à saisir (Entrée pour revenir au scan suivant). Le stock n&#39;est modifié qu&#39;à la validation.</p>
 <div id="slines"></div><div class="tot" style="margin:10px 0"><span id="stl">0 article</span></div>
 <textarea id="snote" rows="2" placeholder="Note (fournisseur, n° de facture…)"></textarea>
 <button id="sbtn" class="btn g" data-act="svalid" style="width:100%;margin-top:10px;padding:13px" disabled></button></div></div>
 <div id="p_jr" class="page"><div class="card"><div class="bar"><h3>📒 Journal de vente</h3></div>
 <div class="bar"><label>Du <input type="date" id="jd1" style="width:150px"></label><label>Au <input type="date" id="jd2" style="width:150px"></label>
-<button class="btn s sm" data-act="jp" data-d="0">Aujourd'hui</button><button class="btn s sm" data-act="jp" data-d="1">Hier</button><button class="btn s sm" data-act="jp" data-d="7">7 jours</button><button class="btn s sm" data-act="jp" data-d="m">Ce mois</button></div>
+<button class="btn s sm" data-act="jp" data-d="0">Aujourd&#39;hui</button><button class="btn s sm" data-act="jp" data-d="1">Hier</button><button class="btn s sm" data-act="jp" data-d="7">7 jours</button><button class="btn s sm" data-act="jp" data-d="m">Ce mois</button></div>
 <div class="bar"><button class="btn g sm" data-act="jx">📊 Excel</button><button class="btn g sm" data-act="jf">📄 PDF</button><button class="btn g sm" data-act="jc">🗂️ Copies des BL (PDF)</button><button class="btn s sm" data-act="jt">🖨️ Ticket</button></div><div id="jr"></div></div></div>
-<div id="p_usr" class="page"><div class="card"><h3>💾 Sauvegarde et restauration</h3><p class="mut">La sauvegarde contient les articles (avec stock), les clients, tous les BL et les règlements. Le fichier est enregistré dans le dossier Téléchargements de votre téléphone ou PC.</p><div class="bar"><button class="btn g" data-act="bak">💾 Sauvegarder toutes les données</button><button class="btn s" data-act="rest">📂 Restaurer une sauvegarde</button></div></div><div class="card"><h3>🧾 En-tête et pied du ticket</h3><p class="mut">Une ligne de texte par ligne imprimée (nom du magasin, adresse, téléphone, message de remerciement…). Ces textes s'impriment sur les tickets, les PDF et les messages WhatsApp.</p>
-<div class="fg"><label>En-tête (haut du ticket)</label><textarea id="set_h" rows="4" placeholder="MON MAGASIN&#10;Adresse&#10;Tél : …"></textarea><div class="bar" style="margin:6px 0 0"><select id="sh_s" style="width:auto"><option value="p">Taille : petite</option><option value="n">Taille : normale</option><option value="g">Taille : grande</option><option value="t">Taille : très grande</option></select><select id="sh_a" style="width:auto"><option value="l">Position : à gauche</option><option value="c">Position : au centre</option><option value="r">Position : à droite</option></select></div></div>
+<div id="p_usr" class="page"><div class="card"><h3>💾 Sauvegarde et restauration</h3><p class="mut">La sauvegarde contient les articles (avec stock), les clients, tous les BL et les règlements. Le fichier est enregistré dans le dossier Téléchargements de votre téléphone ou PC.</p><div class="bar"><button class="btn g" data-act="bak">💾 Sauvegarder toutes les données</button><button class="btn s" data-act="rest">📂 Restaurer une sauvegarde</button></div></div><div class="card"><h3>🧾 En-tête et pied du ticket</h3><p class="mut">Une ligne de texte par ligne imprimée (nom du magasin, adresse, téléphone, message de remerciement…). Ces textes s&#39;impriment sur les tickets, les PDF et les messages WhatsApp.</p>
+<div class="fg"><label>En-tête (haut du ticket)</label><textarea id="set_h" rows="4" placeholder="MON MAGASIN
+Adresse
+Tél : …"></textarea><div class="bar" style="margin:6px 0 0"><select id="sh_s" style="width:auto"><option value="p">Taille : petite</option><option value="n">Taille : normale</option><option value="g">Taille : grande</option><option value="t">Taille : très grande</option></select><select id="sh_a" style="width:auto"><option value="l">Position : à gauche</option><option value="c">Position : au centre</option><option value="r">Position : à droite</option></select></div></div>
 <div class="fg"><label>Titre du ticket</label><input id="set_t" placeholder="BON DE LIVRAISON"><div class="bar" style="margin:6px 0 0"><select id="st_s" style="width:auto"><option value="p">Taille : petite</option><option value="n">Taille : normale</option><option value="g">Taille : grande</option><option value="t">Taille : très grande</option></select><select id="st_a" style="width:auto"><option value="l">Position : à gauche</option><option value="c">Position : au centre</option><option value="r">Position : à droite</option></select></div></div>
 <div class="fg"><label>Pied de ticket (bas du ticket)</label><textarea id="set_f" rows="3"></textarea><div class="bar" style="margin:6px 0 0"><select id="sf_s" style="width:auto"><option value="p">Taille : petite</option><option value="n">Taille : normale</option><option value="g">Taille : grande</option><option value="t">Taille : très grande</option></select><select id="sf_a" style="width:auto"><option value="l">Position : à gauche</option><option value="c">Position : au centre</option><option value="r">Position : à droite</option></select></div></div>
 <div class="bar"><button class="btn g" data-act="setsave">💾 Enregistrer</button><button class="btn s" data-act="settest">🖨️ Ticket test</button></div></div>
-<div class="card"><h3>🧹 Remise à zéro des stocks</h3><p class="mut">Remet le stock de tous les articles à 0. Votre mot de passe de connexion est demandé, et une sauvegarde est téléchargée automatiquement avant.</p><button class="btn r" data-act="raz">🧹 Remettre tous les stocks à zéro</button></div><div class="card"><h3>🔑 Utilisateurs et rôles</h3><p class="mut">Créez les comptes dans Supabase (Authentication > Users) : ils apparaissent ici avec le rôle « Utilisateur ».</p><div id="usr"></div></div></div>
+<div class="card"><h3>🧹 Remise à zéro des stocks</h3><p class="mut">Remet le stock de tous les articles à 0. Votre mot de passe de connexion est demandé, et une sauvegarde est téléchargée automatiquement avant.</p><button class="btn r" data-act="raz">🧹 Remettre tous les stocks à zéro</button></div><div class="card"><h3>🔑 Utilisateurs et rôles</h3><p class="mut">Créez les comptes dans Supabase (Authentication &gt; Users) : ils apparaissent ici avec le rôle « Utilisateur ».</p><div id="usr"></div></div></div>
 <div id="p_chg" class="page"><div class="card adm"><h3>🚚 Nouveau bon de chargement</h3>
 <div class="fg"><label>Vendeur</label><select id="cg_v"></select></div>
 <div style="display:flex;gap:6px;margin-top:8px"><div class="dd-wrap" style="flex:1"><input id="cg_q" placeholder="Scannez, ou cherchez par référence / désignation…" autocomplete="off"><div id="cg_dd" class="dd" hidden></div></div><button class="btn g" data-act="scan" data-t="cg" title="Scanner avec la caméra">📷</button></div>
-<p class="mut">Même principe que la vente : un scan ou un choix ajoute l'article en haut de la liste (re-scanner ajoute +1) et vous place sur la quantité.</p>
+<p class="mut">Même principe que la vente : un scan ou un choix ajoute l&#39;article en haut de la liste (re-scanner ajoute +1) et vous place sur la quantité.</p>
 <div id="cg_l"></div><div class="tot" style="margin:10px 0"><span id="cg_t">0 article</span></div>
 <textarea id="cg_n" rows="2" placeholder="Note (facultatif)"></textarea>
 <button class="btn g" data-act="cgsend" style="width:100%;margin-top:10px;padding:13px">📤 Envoyer le chargement</button></div>
@@ -723,4 +863,5 @@ Object.assign(A,{
 });
 const lockAct=(n,fn)=>async(...a)=>{const bs=[...document.querySelectorAll('[data-act="'+n+'"]')];if(bs[0]?.disabled)return;bs.forEach(b=>b.disabled=true);try{return await fn(...a)}finally{bs.forEach(b=>b.disabled=false)}};
 A.cgsend=lockAct('cgsend',A.cgsend);A.ivvalid=lockAct('ivvalid',A.ivvalid);
-</script></body></html>
+</script>
+</body></html>
