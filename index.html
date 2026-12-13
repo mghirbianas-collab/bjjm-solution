@@ -180,7 +180,7 @@ tr:hover td{background:#f8fafc}
 @media print{@page{size:80mm auto;margin:0}body>*:not(#tk){display:none!important}body{background:#fff}
 #tk{display:block;width:100%;box-sizing:border-box;margin:0;padding:3mm 2mm;font:14px/1.35 monospace;color:#000}
 #tk h2{font-size:14px;text-align:center}#tk .c{text-align:center}#tk .r{display:flex;justify-content:space-between;gap:6px}#tk .t{font-size:15px;font-weight:700}#tk hr{border:0;border-top:1px dashed #000;margin:4px 0}}
-</style></head><body>
+</style><style id="kbd">.di.hl{background:#ecfdf5;outline:2px solid #046c4e;outline-offset:-2px}</style></head><body>
 
 <div id="login"><div class="card"><div class="login-brand"><div class="login-badge">BJ</div><div><h3>BJJM-solution</h3><p class="mut" style="padding:0">Connexion à votre espace</p></div></div>
 <form id="lf"><div class="fg"><label>Email</label><input id="le" type="email" required autocomplete="username"></div>
@@ -204,7 +204,7 @@ tr:hover td{background:#f8fafc}
 
 <div id="p_hist" class="page"><div class="card"><div class="bar"><h3>📋 Bons de livraison</h3><input id="hs" placeholder="🔍 N°, client, vendeur…" style="width:200px"><select id="tsz" style="width:auto" title="Taille du texte du ticket"><option value="12">Ticket : texte petit</option><option value="14">Ticket : texte normal</option><option value="16">Ticket : texte grand</option><option value="18">Ticket : texte très grand</option></select><select id="pw" style="width:auto" title="Largeur du ticket (Bluetooth direct et RawBT)"><option value="48">Largeur : 48 car. (80 mm)</option><option value="42">Largeur : 42 car.</option><option value="32">Largeur : 32 car. (58 mm)</option></select><select id="pm" style="width:auto" title="Mode d&#39;impression"><option value="web">Impression : navigateur</option><option value="rawbt">Impression : RawBT (ESC/POS)</option></select></div><div id="hist"></div></div></div>
 
-<div id="p_art" class="page"><div class="card"><div class="bar"><h3>📦 Articles <small id="ac"></small></h3><input id="as" placeholder="🔍 Réf. ou désignation…" style="width:200px"><button class="btn s sm" data-act="scan" data-t="as" title="Scanner un code">📷</button>
+<div id="p_art" class="page"><div class="card"><div class="bar"><h3>📦 Articles <small id="ac"></small></h3><input id="as" placeholder="🔍 Réf. ou désignation…" style="width:200px"><button class="btn s sm" data-act="scan" data-t="as" title="Scanner un code">📷</button><select id="asort" style="width:auto" title="Trier la liste"><option value="d">Tri : désignation A→Z</option><option value="ref">Tri : référence</option><option value="pv">Tri : prix croissant</option><option value="pvd">Tri : prix décroissant</option><option value="st">Tri : stock croissant</option><option value="std">Tri : stock décroissant</option></select>
 <button class="btn s sm adm" data-act="gostk">📲 Entrée de stock</button><button class="btn s sm adm" data-act="xl" data-t="articles">📤 Excel</button><button class="btn s sm adm" data-act="imp" data-t="articles">📥 Importer</button><button class="btn g sm adm" data-act="add">➕ Nouveau</button></div><div id="art"></div><div class="adm" style="margin-top:12px"><button class="btn r sm adm" data-act="delAll" data-t="articles">🗑️ Supprimer tous les articles</button></div></div></div>
 <div id="p_rel" class="page"><div class="card"><div class="bar"><h3 id="rt">📄 Relevé client</h3><button class="btn s sm" data-go="cli">← Clients</button></div>
 <div class="bar"><label>Du <input type="date" id="rd1" style="width:150px"></label><label>Au <input type="date" id="rd2" style="width:150px"></label>
@@ -218,7 +218,7 @@ tr:hover td{background:#f8fafc}
 <textarea id="snote" rows="2" placeholder="Note (fournisseur, n° de facture…)"></textarea>
 <button id="sbtn" class="btn g" data-act="svalid" style="width:100%;margin-top:10px;padding:13px" disabled></button></div></div>
 <div id="p_jr" class="page"><div class="card"><div class="bar"><h3>📒 Journal de vente</h3></div>
-<div class="bar"><label>Du <input type="date" id="jd1" style="width:150px"></label><label>Au <input type="date" id="jd2" style="width:150px"></label>
+<div class="bar"><label>Du <input type="date" id="jd1" style="width:150px"></label><label>Au <input type="date" id="jd2" style="width:150px"></label><select id="jv" class="adm" style="width:auto" title="Voir les statistiques d'un vendeur"><option value="">👥 Tous les vendeurs</option></select>
 <button class="btn s sm" data-act="jp" data-d="0">Aujourd&#39;hui</button><button class="btn s sm" data-act="jp" data-d="1">Hier</button><button class="btn s sm" data-act="jp" data-d="7">7 jours</button><button class="btn s sm" data-act="jp" data-d="m">Ce mois</button></div>
 <div class="bar"><button class="btn g sm" data-act="jx">📊 Excel</button><button class="btn g sm" data-act="jf">📄 PDF</button><button class="btn g sm" data-act="jc">🗂️ Copies des BL (PDF)</button><button class="btn s sm" data-act="jt">🖨️ Ticket</button></div><div id="jr"></div></div></div>
 <div id="p_usr" class="page"><div class="card"><h3>💾 Sauvegarde et restauration</h3><p class="mut">La sauvegarde contient les articles (avec stock), les clients, tous les BL et les règlements. Le fichier est enregistré dans le dossier Téléchargements de votre téléphone ou PC.</p><div class="bar"><button class="btn g" data-act="bak">💾 Sauvegarder toutes les données</button><button class="btn s" data-act="rest">📂 Restaurer une sauvegarde</button></div></div><div class="card"><h3>🧾 En-tête et pied du ticket</h3><p class="mut">Une ligne de texte par ligne imprimée (nom du magasin, adresse, téléphone, message de remerciement…). Ces textes s&#39;impriment sur les tickets, les PDF et les messages WhatsApp.</p>
@@ -228,7 +228,8 @@ Tél : …"></textarea><div class="bar" style="margin:6px 0 0"><select id="sh_s"
 <div class="fg"><label>Titre du ticket</label><input id="set_t" placeholder="BON DE LIVRAISON"><div class="bar" style="margin:6px 0 0"><select id="st_s" style="width:auto"><option value="p">Taille : petite</option><option value="n">Taille : normale</option><option value="g">Taille : grande</option><option value="t">Taille : très grande</option></select><select id="st_a" style="width:auto"><option value="l">Position : à gauche</option><option value="c">Position : au centre</option><option value="r">Position : à droite</option></select></div></div>
 <div class="fg"><label>Pied de ticket (bas du ticket)</label><textarea id="set_f" rows="3"></textarea><div class="bar" style="margin:6px 0 0"><select id="sf_s" style="width:auto"><option value="p">Taille : petite</option><option value="n">Taille : normale</option><option value="g">Taille : grande</option><option value="t">Taille : très grande</option></select><select id="sf_a" style="width:auto"><option value="l">Position : à gauche</option><option value="c">Position : au centre</option><option value="r">Position : à droite</option></select></div></div>
 <div class="bar"><button class="btn g" data-act="setsave">💾 Enregistrer</button><button class="btn s" data-act="settest">🖨️ Ticket test</button></div></div>
-<div class="card"><h3>🧹 Remise à zéro des stocks</h3><p class="mut">Remet le stock de tous les articles à 0. Votre mot de passe de connexion est demandé, et une sauvegarde est téléchargée automatiquement avant.</p><button class="btn r" data-act="raz">🧹 Remettre tous les stocks à zéro</button></div><div class="card"><h3>🔑 Utilisateurs et rôles</h3><p class="mut">Créez les comptes dans Supabase (Authentication &gt; Users) : ils apparaissent ici avec le rôle « Utilisateur ».</p><div id="usr"></div></div></div>
+<div class="card"><h3>🚚 Bon de sortie (chargement)</h3><p class="mut">Texte imprimé en haut et en bas du bon de sortie sur papier. Le nom du vendeur et l'immatriculation du camion sont ajoutés automatiquement.</p><div class="fg"><label>En-tête</label><textarea id="bs_h" rows="4" placeholder="MA SOCIÉTÉ&#10;Adresse&#10;Tél : …"></textarea></div><div class="fg"><label>Pied de page</label><textarea id="bs_f" rows="3"></textarea></div><button class="btn g" data-act="bssave">💾 Enregistrer</button></div>
+<div class="card"><h3>🧹 Remise à zéro des stocks</h3><p class="mut">Remet le stock de tous les articles à 0. Votre mot de passe de connexion est demandé, et une sauvegarde est téléchargée automatiquement avant.</p><button class="btn r" data-act="raz">🧹 Remettre tous les stocks à zéro</button></div><div class="card"><h3>⚠️ Réinitialiser toutes les données</h3><p class="mut">Supprime tous les articles, clients, BL, règlements, chargements et clôtures. Sont conservés : les utilisateurs et les paramètres de l'onglet Admin (en-têtes, pieds, bon de sortie). Mot de passe, confirmation écrite et sauvegarde automatique sont demandés.</p><button class="btn r" data-act="reset">🗑️ Réinitialiser les données</button></div><div class="card"><h3>🔑 Utilisateurs et rôles</h3><p class="mut">Créez les comptes dans Supabase (Authentication &gt; Users) : ils apparaissent ici avec le rôle « Utilisateur ».</p><div id="usr"></div></div></div>
 <div id="p_chg" class="page"><div class="card adm"><h3>🚚 Nouveau bon de chargement</h3>
 <div class="fg"><label>Vendeur</label><select id="cg_v"></select></div>
 <div style="display:flex;gap:6px;margin-top:8px"><div class="dd-wrap" style="flex:1"><input id="cg_q" placeholder="Scannez, ou cherchez par référence / désignation…" autocomplete="off"><div id="cg_dd" class="dd" hidden></div></div><button class="btn g" data-act="scan" data-t="cg" title="Scanner avec la caméra">📷</button></div>
@@ -330,7 +331,8 @@ const MP={especes:'💵 Espèces',cheque:'🧾 Chèque',credit:'⏳ Crédit'},MT
 function go(p){if(p==='chg')chgLoad();if(p==='usr'){loadUsers();setFill()}if(p==='jr')loadJournal();if(p==='stk'){stkRender();setTimeout(()=>$('sq')?.focus(),80)}document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p_'+p));document.querySelectorAll('.nb[data-go]').forEach(x=>x.classList.toggle('on',x.dataset.go===p))}
 const stk=a=>`<span class="${a.stock<=0?'neg':''}">${r3(a.stock)}</span>`;
 
-function renderArt(){const l=articles.filter(a=>match((a.reference||'')+' '+a.designation,$('as').value));$('ac').textContent=`(${articles.length})`;
+const artCmp=()=>{const k=$('asort').value,c=(x,y)=>String(x||'').localeCompare(String(y||''),'fr',{numeric:true,sensitivity:'base'});return k==='ref'?(a,b)=>c(a.reference,b.reference):k==='pv'?(a,b)=>a.prix_vente-b.prix_vente:k==='pvd'?(a,b)=>b.prix_vente-a.prix_vente:k==='st'?(a,b)=>a.stock-b.stock:k==='std'?(a,b)=>b.stock-a.stock:(a,b)=>c(a.designation,b.designation)};
+function renderArt(){const l=articles.filter(a=>match((a.reference||'')+' '+a.designation,$('as').value)).sort(artCmp());$('ac').textContent=`(${articles.length})`;
   $('art').innerHTML=table(['Réf.','Désignation','*Achat','Vente','*Marge','Stock','#'],l.slice(0,100).map(a=>{const m=a.prix_vente-a.prix_achat;
     return `<tr><td class="mono">${esc(a.reference)}</td><td><b>${esc(a.designation)}</b></td><td class="adm nw">${fmt(a.prix_achat)}</td><td class="pr">${fmt(a.prix_vente)}</td><td class="adm nw">${fmt(m)}${a.prix_achat>0?` (${Math.round(m/a.prix_achat*100)}%)`:''}</td><td>${stk(a)}</td><td class="adm nw"><button class="btn s sm" data-act="edit" data-id="${a.id}">✏️</button> <button class="btn r sm" data-act="del" data-id="${a.id}">🗑️</button></td></tr>`}))+(l.length>100?`<p class="mut">100 premiers résultats sur ${l.length} — affinez la recherche.</p>`:'')}
 function renderHist(){const l=bls.filter(c=>match(c.numero+' '+(c.client||'')+' '+(c.vendeur||''),$('hs').value));
@@ -414,27 +416,27 @@ const fm=(v,k)=>k==='n'?String(r3(v)):k==='p'?Number(v).toFixed(2)+' %':k==='d'?
 async function loadJournal(){const a=$('jd1'),b=$('jd2');if(!a.value)a.value=b.value=ymd(new Date());if(a.value>b.value)[a.value,b.value]=[b.value,a.value];
   const f=new Date(a.value+'T00:00:00').toISOString(),t=new Date(b.value+'T23:59:59.999').toISOString();
   const pg=async tb=>{let r=[],i=0;for(;;){const d=await rd(sb.from(tb).select('*').gte('created_at',f).lte('created_at',t).order('created_at').range(i,i+999));r=r.concat(d);if(d.length<1000)return r;i+=1000}};
-  try{J={bl:await pg('bl'),rg:await pg('reglements'),from:a.value,to:b.value};renderJ()}
+  try{if(isAdmin()){try{PROFS=await rd(sb.from('profiles').select('id,nom,commission').order('nom'));const jv=$('jv'),cur=jv.value;jv.innerHTML='<option value="">👥 Tous les vendeurs</option>'+PROFS.map(p=>`<option value="${p.id}">${esc(p.nom)}</option>`).join('');jv.value=cur}catch{}}J={bl:await pg('bl'),rg:await pg('reglements'),from:a.value,to:b.value};jfilt();renderJ()}
   catch(e){if(!isNet(e))return toast(e.message,1);const inR=x=>{const d=ymd(new Date(x.created_at));return d>=a.value&&d<=b.value};
-    J={bl:bls.filter(inR).slice().reverse(),rg:QUEUE.filter(q=>q.type==='reg').map(q=>q.row).filter(inR),from:a.value,to:b.value,local:true};renderJ()}}
+    J={bl:bls.filter(inR).slice().reverse(),rg:QUEUE.filter(q=>q.type==='reg').map(q=>q.row).filter(inR),from:a.value,to:b.value,local:true};jfilt();renderJ()}}
 function jp(d){const n=new Date(),a=$('jd1'),b=$('jd2'),x=new Date();if(d.d==='1')x.setDate(n.getDate()-1);
   a.value=d.d==='7'?ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-6)):d.d==='m'?ymd(new Date(n.getFullYear(),n.getMonth(),1)):ymd(x);b.value=d.d==='1'?ymd(x):ymd(n);loadJournal()}
 function jstat(bl,rg){const o={nb:bl.length,total:S(bl,x=>x.total),marge:S(bl,x=>x.marge),qte:S(bl,x=>S(x.lignes,l=>l.qte))},by=m=>bl.filter(x=>x.mode_paiement===m),rm=m=>rg.filter(x=>x.mode===m);
   for(const m of['especes','cheque','credit'])o[m]=S(by(m),x=>x.total);
   o.re=S(rm('especes'),x=>x.montant);o.rc=S(rm('cheque'),x=>x.montant);o.regl=o.re+o.rc;o.ee=o.especes+o.re;o.ec=o.cheque+o.rc;o.enc=o.ee+o.ec;
-  o.cout=o.total-o.marge;o.tm=o.cout>0?o.marge/o.cout*100:0;o.tq=o.total>0?o.marge/o.total*100:0;o.pm=o.nb?o.total/o.nb:0;return o}
+  o.com=S(bl,x=>Number(x.total)*commRate(x.vendeur_id)/100);o.cout=o.total-o.marge;o.tm=o.cout>0?o.marge/o.cout*100:0;o.tq=o.total>0?o.marge/o.total*100:0;o.pm=o.nb?o.total/o.nb:0;return o}
 function jdays(){const m=new Map(),add=(k,t,x)=>{if(!m.has(k))m.set(k,{bl:[],rg:[]});m.get(k)[t].push(x)};
   J.bl.forEach(x=>add(ymd(new Date(x.created_at)),'bl',x));J.rg.forEach(x=>add(ymd(new Date(x.created_at)),'rg',x));
   return [...m.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([k,v])=>[k,jstat(v.bl,v.rg)])}
 function jarts(){const m=new Map();J.bl.forEach(b=>b.lignes.forEach(l=>{const e=m.get(l.designation)||{n:l.designation,ref:l.reference,qte:0,ca:0,marge:0};e.qte+=Number(l.qte);e.ca+=Number(l.total);e.marge+=(l.prix-(l.pa||0))*l.qte;m.set(l.designation,e)}));return [...m.values()].sort((a,b)=>b.ca-a.ca)}
-function jvend(){const m=new Map();J.bl.forEach(b=>{const k=b.vendeur||'—',e=m.get(k)||{n:k,nb:0,total:0};e.nb++;e.total+=Number(b.total);m.set(k,e)});return [...m.values()]}
-const jsum=o=>[['Nombre de BL',o.nb,'n'],['Total des ventes',o.total],['Panier moyen',o.pm],["Quantité d'articles vendus",o.qte,'n'],['Ventes en espèces',o.especes],['Ventes par chèque',o.cheque],['Ventes à crédit',o.credit],['Règlements reçus (espèces)',o.re],['Règlements reçus (chèques)',o.rc],['TOTAL ESPÈCES ENCAISSÉ',o.ee],['TOTAL CHÈQUES ENCAISSÉ',o.ec],['TOTAL ENCAISSÉ',o.enc],
+function jvend(){const m=new Map();J.bl.forEach(b=>{const k=b.vendeur_id||b.vendeur||'—',e=m.get(k)||{n:b.vendeur||'—',nb:0,total:0,com:0};e.nb++;e.total+=Number(b.total);e.com+=Number(b.total)*commRate(b.vendeur_id)/100;m.set(k,e)});return [...m.values()]}
+const jsum=o=>[['Nombre de BL',o.nb,'n'],['Total des ventes',o.total],['Panier moyen',o.pm],["Quantité d'articles vendus",o.qte,'n'],['Ventes en espèces',o.especes],['Ventes par chèque',o.cheque],['Ventes à crédit',o.credit],['Règlements reçus (espèces)',o.re],['Règlements reçus (chèques)',o.rc],['TOTAL ESPÈCES ENCAISSÉ',o.ee],['TOTAL CHÈQUES ENCAISSÉ',o.ec],['TOTAL ENCAISSÉ',o.enc],[comLabel(),o.com],
   ...(isAdmin()?[["Coût d'achat des ventes",o.cout],['Marge totale',o.marge],['Taux de marge sur achat',o.tm,'p'],['Taux de marque sur vente',o.tq,'p']]:[])];
 function jsecs(){const o=jstat(J.bl,J.rg),A=isAdmin(),m=A?'m':'',row=(k,x)=>[k,x.nb,x.total,x.especes,x.cheque,x.credit,x.regl,x.enc,...(A?[x.marge]:[])],cn=id=>clients.find(c=>c.id===id)?.nom||'';
   return [
   {t:'Par jour',head:['Date','BL','Ventes','Espèces','Chèques','Crédit','Règlements','Encaissé',...(A?['Marge']:[])],k:'dnmmmmmm'+m,rows:[...jdays().map(([k,x])=>row(fd(k),x)),row('TOTAL',o)]},
   {t:'Articles vendus',head:['Article','Réf.','Qté','Ventes',...(A?['Marge']:[])],k:'ddnm'+m,rows:jarts().map(a=>[a.n,a.ref||'',a.qte,a.ca,...(A?[a.marge]:[])])},
-  {t:'Par vendeur',head:['Vendeur','BL','Ventes'],k:'dnm',rows:jvend().map(v=>[v.n,v.nb,v.total])},
+  {t:'Par vendeur',head:['Vendeur','BL','Ventes','Commission'],k:'dnmm',rows:jvend().map(v=>[v.n,v.nb,v.total,v.com])},
   {t:'Bons de livraison',lim:1,head:['N°','Date','Client','Vendeur','Paiement','Total',...(A?['Marge']:[])],k:'dddddm'+m,rows:J.bl.map(b=>[b.numero,dt(b.created_at),b.client||'Comptoir',b.vendeur||'',MX[b.mode_paiement]||'',b.total,...(A?[b.marge]:[])])},
   {t:'Règlements clients',head:['Date','Client','Mode','Note','Montant'],k:'ddddm',rows:J.rg.map(r=>[dt(r.created_at),cn(r.client_id),MX[r.mode]||r.mode,r.note||'',r.montant])},
   {t:'Détail articles',x:1,head:['N° BL','Date','Article','Qté','Prix','Total'],k:'dddnmm',rows:J.bl.flatMap(b=>b.lignes.map(l=>[b.numero,dt(b.created_at),l.designation,l.qte,l.prix,l.total]))}]}
@@ -542,7 +544,7 @@ function onScan(code,t){code=String(code).trim();if(t==='stk')return stkAdd(code
 
 // ── Clients, soldes, règlements ──
 let debtOnly=false;
-function renderCli(){$('cdb').textContent=debtOnly?'👥 Tous les clients':'💳 Clients avec solde';const l=(debtOnly?clients.filter(c=>c.solde>0.0005).sort((a,b)=>b.solde-a.solde):clients).filter(c=>match((c.code||'')+' '+c.nom+' '+(c.telephone||'')+' '+(c.matricule_fiscal||''),$('cq').value)),d=clients.reduce((s,c)=>s+Number(c.solde),0);
+function renderCli(){$('cdb').textContent=debtOnly?'👥 Tous les clients':'💳 Clients avec solde';const l=(debtOnly?clients.filter(c=>c.solde>0.0005).sort((a,b)=>b.solde-a.solde):[...clients].sort((a,b)=>String(b.created_at||'9').localeCompare(String(a.created_at||'9')))).filter(c=>match((c.code||'')+' '+c.nom+' '+(c.telephone||'')+' '+(c.matricule_fiscal||''),$('cq').value)),d=clients.reduce((s,c)=>s+Number(c.solde),0);
   $('cc').textContent=`(${clients.length}) · crédits dus : ${fmt(d)}`;$('cls').innerHTML=clients.map(c=>`<option value="${esc(c.nom)}">`).join('');
   $('cli').innerHTML=table(['Code','Nom','Solde','','Tél.'],l.slice(0,100).map(c=>`<tr><td class="mono">${esc(c.code)}</td><td><b>${esc(c.nom)}</b>${c.adresse?`<br><small>${esc(c.adresse)}</small>`:''}</td><td class="nw ${c.solde>0?'neg':'pr'}">${fmt(c.solde)}</td><td class="nw"><button class="btn g sm" data-act="reg" data-id="${c.id}">💰 Règlement</button> <button class="btn s sm" data-act="rel" data-id="${c.id}">📄 Relevé</button> <button class="btn s sm" data-act="editC" data-id="${c.id}">✏️</button> <button class="btn r sm adm" data-act="delC" data-id="${c.id}">🗑️</button></td><td class="nw">${esc(c.telephone)}</td></tr>`))}
 function cinfo(){const n=norm($('cl').value.trim()),c=n&&clients.find(x=>norm(x.nom)===n);
@@ -667,8 +669,8 @@ function pdfFoot(d,p,n){const f=ftr().slice(0,4),y=sty('f');if(f.length){d.setFo
 const hdr=()=>String(SET.entete||'').split('\n').map(x=>x.trim()).filter(Boolean);
 const ftr=()=>SET.pied===null?['Merci de votre visite',FOOTER]:String(SET.pied).split('\n').map(x=>x.trim()).filter(Boolean);
 async function loadSettings(){try{const r=await sb.from('parametres').select('*');if(r.error||!r.data)return;const g=k=>r.data.find(x=>x.cle===k);let st={};try{st=JSON.parse(g('ticket_style')?.valeur||'{}')}catch{}
-  SET={entete:g('ticket_entete')?g('ticket_entete').valeur:'',pied:g('ticket_pied')?g('ticket_pied').valeur:null,style:st}}catch{}}
-function setFill(){$('set_h').value=SET.entete||'';$('set_f').value=SET.pied===null?ftr().join('\n'):SET.pied;$('set_t').value=sty('t').x||'';
+  SET={entete:g('ticket_entete')?g('ticket_entete').valeur:'',pied:g('ticket_pied')?g('ticket_pied').valeur:null,style:st,bs_h:g('bs_entete')?.valeur||'',bs_f:g('bs_pied')?.valeur||''}}catch{}}
+function setFill(){$('set_h').value=SET.entete||'';$('set_f').value=SET.pied===null?ftr().join('\n'):SET.pied;$('set_t').value=sty('t').x||'';$('bs_h').value=SET.bs_h||'';$('bs_f').value=SET.bs_f||'';
   for(const k of ['h','t','f']){$('s'+k+'_s').value=sty(k).s;$('s'+k+'_a').value=sty(k).a}}
 async function setSave(){if(!isAdmin())return toast("Réservé à l'administrateur",1);if(!navigator.onLine)return toast('Connexion internet requise',1);
   const h=$('set_h').value.trim(),f=$('set_f').value.trim(),style={h:{s:$('sh_s').value,a:$('sh_a').value},t:{s:$('st_s').value,a:$('st_a').value,x:$('set_t').value.trim()},f:{s:$('sf_s').value,a:$('sf_a').value}},
@@ -772,21 +774,22 @@ function applyTabs(){document.querySelectorAll('.nb[data-go]').forEach(b=>{if(TA
 const FN=async b=>{const r=await sb.functions.invoke('gerer-utilisateurs',{body:b});if(r.error){let m=r.error.message;try{m=(await r.error.context.json()).error||m}catch{}throw new Error(m)}return r.data};
 let USERS=[];
 async function loadUsers(){try{USERS=await rd(sb.from('profiles').select('*').order('nom'));
-  $('usr').innerHTML='<div class="bar"><button class="btn g" data-act="usrnew">➕ Nouvel utilisateur</button></div>'+table(['Nom','Email','Rôle','Stock','Onglets',''],USERS.map(x=>`<tr><td><b>${esc(x.nom)}</b>${x.actif===false?' <small class="neg">désactivé</small>':''}</td><td>${esc(x.email)}</td><td>${x.role==='admin'?'Admin':'Utilisateur'}</td><td>${x.mode_stock==='camion'?'🚚 Chargement':'🏬 Central'}</td><td>${x.role==='admin'?'Tous':esc((x.onglets||defTabs(x.mode_stock)).map(t=>TABS[t]).join(' '))}</td><td><button class="btn s sm" data-act="usredit" data-id="${x.id}">✏️</button></td></tr>`))}catch(e){toast(e.message,1)}}
+  $('usr').innerHTML='<div class="bar"><button class="btn g" data-act="usrnew">➕ Nouvel utilisateur</button></div>'+table(['Nom','Email','Rôle','Stock','Onglets',''],USERS.map(x=>`<tr><td><b>${esc(x.nom)}</b>${x.actif===false?' <small class="neg">désactivé</small>':''}</td><td>${esc(x.email)}</td><td>${x.role==='admin'?'Admin':'Utilisateur'+(Number(x.commission)>0?' · '+x.commission+'%':'')}</td><td>${x.mode_stock==='camion'?'🚚 Chargement'+(x.immatriculation?' · '+esc(x.immatriculation):''):'🏬 Central'}</td><td>${x.role==='admin'?'Tous':esc((x.onglets||defTabs(x.mode_stock)).map(t=>TABS[t]).join(' '))}</td><td><button class="btn s sm" data-act="usredit" data-id="${x.id}">✏️</button></td></tr>`))}catch(e){toast(e.message,1)}}
 function usrForm(u){const n=!u,tabs=u?.onglets||defTabs(u?.mode_stock);
   return (n?'<div class="fg"><label>Nom</label><input id="u_n"></div><div class="fg"><label>Email</label><input id="u_e" type="email"></div>':`<p><b>${esc(u.nom)}</b> — ${esc(u.email)}</p>`)
   +`<div class="fg"><label>${n?'Mot de passe (6 caractères min.)':'Nouveau mot de passe (vide = inchangé)'}</label><input id="u_p" type="password" autocomplete="new-password"></div>
   <div class="fg"><label>Droits</label><select id="u_r" ${u?.id===me.id?'disabled':''}><option value="user">Utilisateur (onglets choisis)</option><option value="admin">Administrateur (tout)</option></select></div>
   <div class="fg"><label>Stock de vente</label><select id="u_m"><option value="central">🏬 Stock central</option><option value="camion">🚚 Chargement (ne vend que ce qui lui est envoyé)</option></select></div>
   <div class="fg"><label><input type="checkbox" id="u_pl" ${u?.prix_libre?'checked':''}> Peut modifier les prix de vente</label></div>
+  <div class="fg"><label>Commission sur les ventes (%)</label><input id="u_cm" type="number" min="0" max="100" step="0.1" value="${u?.commission??0}"></div><div class="fg"><label>Immatriculation du camion</label><input id="u_im" value="${esc(u?.immatriculation||'')}"></div>
   <div class="fg"><label>Onglets autorisés (utilisateur)</label><div class="bar">${Object.entries(TABS).map(([k,v])=>`<label><input type="checkbox" class="u_t" value="${k}" ${tabs.includes(k)?'checked':''}> ${v}</label>`).join('')}</div></div>`
   +(n?'':`<div class="fg"><label><input type="checkbox" id="u_a" ${u.actif===false?'':'checked'} ${u.id===me.id?'disabled':''}> Compte actif</label></div>${u.id===me.id?'':`<button class="btn r sm" data-act="usrdel" data-id="${u.id}">🗑️ Supprimer ce compte</button>`}`)}
 function usrOpen(u){modal(u?"✏️ Modifier l'utilisateur":'➕ Nouvel utilisateur',usrForm(u),async()=>{
-  const g=id=>$(id)?.value.trim(),o=[...document.querySelectorAll('.u_t:checked')].map(x=>x.value),role=$('u_r').value,ms=$('u_m').value,pw=g('u_p');
+  const g=id=>$(id)?.value.trim(),o=[...document.querySelectorAll('.u_t:checked')].map(x=>x.value),role=$('u_r').value,ms=$('u_m').value,pw=g('u_p'),cm=Math.min(100,Math.max(0,parseFloat($('u_cm').value)||0)),im=g('u_im');
   try{if(!u){if(!g('u_n')||!g('u_e')||pw.length<6)return toast('Nom, email et mot de passe (6 caractères min.) obligatoires',1);
-      await FN({action:'create',nom:g('u_n'),email:g('u_e'),password:pw,role,mode_stock:ms,onglets:o,prix_libre:$('u_pl').checked})}
+      const nr=await FN({action:'create',nom:g('u_n'),email:g('u_e'),password:pw,role,mode_stock:ms,onglets:o,prix_libre:$('u_pl').checked});const pe=await sb.from('profiles').update({commission:cm,immatriculation:im}).eq('id',nr.id);if(pe.error)throw pe.error}
     else{if(pw&&pw.length<6)return toast('Mot de passe : 6 caractères minimum',1);
-      const {error}=await sb.from('profiles').update({role:u.id===me.id?u.role:role,mode_stock:ms,onglets:o,prix_libre:$('u_pl').checked}).eq('id',u.id);if(error)throw error;
+      const {error}=await sb.from('profiles').update({role:u.id===me.id?u.role:role,mode_stock:ms,onglets:o,prix_libre:$('u_pl').checked,commission:cm,immatriculation:im}).eq('id',u.id);if(error)throw error;
       if(pw)await FN({action:'password',id:u.id,password:pw});
       if(u.id!==me.id&&$('u_a').checked!==(u.actif!==false))await FN({action:'active',id:u.id,actif:$('u_a').checked})}
     closeModal();toast('Utilisateur enregistré');loadUsers()}catch(e){toast(e.message,1)}});
@@ -833,27 +836,28 @@ function chgRender(){const by={};SV.forEach(s=>(by[s.vendeur_id]=by[s.vendeur_id
     $('cg_l').innerHTML=CG.map((l,i)=>{const a=nmA(l.id);return `<div class="pi"><div class="pn"><b>${esc(a.designation)}</b><small>${esc(a.reference)} · <span class="${l.qte>a.stock?'neg':''}">stock central ${r3(a.stock)}</span></small></div><button class="q" data-act="cgdec" data-i="${i}">−</button><input type="number" min="0" step="any" value="${l.qte}" data-cq="${i}"><button class="q" data-act="cginc" data-i="${i}">+</button><button class="btn r sm" data-act="cgdel" data-i="${i}">✕</button></div>`}).join('');
     $('cg_t').textContent=CG.length+' article(s) · '+r3(S(CG,l=>l.qte))+' unité(s)';
     $('cg_s').innerHTML=table(['Vendeur','Articles','Pièces',''],VND.map(v=>{const l=(by[v.id]||[]).filter(s=>s.qte>0);return `<tr><td><b>${esc(v.nom)}</b></td><td>${l.length}</td><td>${r3(S(l,s=>Number(s.qte)))}</td><td><button class="btn g sm" data-act="cginv" data-v="${v.id}">📋 Clôture</button></td></tr>`}));
-    $('cg_i').innerHTML=table(['Date','Vendeur','Écart stock','Écart caisse',''],IV.map(i=>{const e=i.caisse?.ecart||{},ec=Number(e.especes||0)+Number(e.cheque||0);return `<tr><td>${dt(i.created_at)}</td><td>${esc(i.vendeur)}</td><td class="${i.ecart_valeur<0?'neg':''}">${fmt(i.ecart_valeur)}</td><td class="${ec<0?'neg':''}">${fmt(ec)}</td><td><button class="btn s sm" data-act="ivview" data-id="${i.id}">👁️</button></td></tr>`}));
+    $('cg_i').innerHTML=table(['Date','Vendeur','Écart stock (PV)','Écart caisse',''],IV.map(i=>{const e=i.caisse?.ecart||{},ec=Number(e.especes||0)+Number(e.cheque||0);return `<tr><td>${dt(i.created_at)}</td><td>${esc(i.vendeur)}</td><td class="${i.ecart_valeur<0?'neg':''}">${fmt(i.ecart_valeur)}</td><td class="${ec<0?'neg':''}">${fmt(ec)}</td><td><button class="btn s sm" data-act="ivview" data-id="${i.id}">👁️</button></td></tr>`}));
     ivRender()}
   else $('cg_s').innerHTML=table(['Article','Qté'],(by[me.id]||[]).filter(s=>s.qte>0).map(s=>`<tr><td>${esc(artLbl(nmA(s.article_id)))}</td><td>${r3(s.qte)}</td></tr>`));
-  $('cg_h').innerHTML=table(['N°','Date','Vendeur','Lignes',''],CH.map(c=>`<tr><td>${esc(c.numero)}</td><td>${dt(c.created_at)}</td><td>${esc(c.vendeur)}</td><td>${c.lignes.length}</td><td><button class="btn s sm" data-act="cgview" data-id="${c.id}">👁️</button></td></tr>`))}
+  $('cg_h').innerHTML=table(['N°','Date','Vendeur','Lignes',''],CH.map(c=>`<tr><td>${esc(c.numero)}</td><td>${dt(c.created_at)}</td><td>${esc(c.vendeur)}</td><td>${c.lignes.length}</td><td class="nw"><button class="btn s sm" data-act="cgview" data-id="${c.id}">👁️</button> <button class="btn s sm" data-act="cgprint" data-id="${c.id}" title="Imprimer le bon de sortie">🖨️</button></td></tr>`))}
 function ivHtml(i){const v=i.ventes||{},c=i.caisse||{},a=c.attendu||{},r=c.remis||{},e=c.ecart||{};
   return `<p class="mut">${dt(i.created_at)} · Ventes : espèces ${fmt(v.especes||0)} · chèques ${fmt(v.cheque||0)} · crédit ${fmt(v.credit||0)}</p>`
   +(c.attendu?`<p>💰 Caisse — espèces : attendu ${fmt(a.especes)} · remis ${fmt(r.especes)} · écart <b class="${e.especes<0?'neg':''}">${fmt(e.especes)}</b><br>Chèques : attendu ${fmt(a.cheque)} · remis ${fmt(r.cheque)} · écart <b class="${e.cheque<0?'neg':''}">${fmt(e.cheque)}</b></p>`:'')
-  +table(['Article','Chargé','Compté','Écart'],i.lignes.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.theorique)}</td><td>${r3(l.compte)}</td><td class="${l.ecart<0?'neg':''}">${r3(l.ecart)}</td></tr>`))+`<p><b>Écart de stock (prix d'achat) : ${fmt(i.ecart_valeur)}</b></p>`}
+  +table(['Article','Chargé','Compté','Écart'],i.lignes.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.theorique)}</td><td>${r3(l.compte)}</td><td class="${l.ecart<0?'neg':''}">${r3(l.ecart)}</td></tr>`))+`<p><b>Écart de stock (prix de vente) : ${fmt(i.ecart_valeur)}</b></p>`}
 $('cg_q').oninput=()=>cgdd();$('cg_q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(cgAdd($('cg_q').value,true)){$('cg_q').value='';$('cg_dd').hidden=true}}};
 $('iv_q').oninput=()=>ivdd();$('iv_q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(ivAdd($('iv_q').value,true)){$('iv_q').value='';$('iv_dd').hidden=true}}};
 document.addEventListener('change',e=>{const t=e.target.dataset||{},v=Math.max(0,parseFloat(e.target.value)||0);if(t.cq!==undefined){CG[t.cq].qte=v;chgRender()}if(t.ic!==undefined){IC[t.ic].qte=v;ivRender()}});
 document.addEventListener('keydown',e=>{const t=e.target.dataset;if(e.key==='Enter'&&t&&(t.cq!==undefined||t.ic!==undefined)){e.preventDefault();$(t.cq!==undefined?'cg_q':'iv_q').focus()}});
 Object.assign(A,{
+  cgprint:d=>printBS(CH.find(x=>x.id===d.id)),bssave:bsSave,reset:resetData,
   usrnew:()=>usrOpen(),usredit:d=>usrOpen(USERS.find(x=>x.id===d.id)),usrdel:d=>usrDel(d.id),
   cgpick:d=>{cgPick(nmA(d.id));$('cg_q').value='';$('cg_dd').hidden=true},cginc:d=>{CG[d.i].qte++;chgRender()},cgdec:d=>{CG[d.i].qte=Math.max(0,CG[d.i].qte-1);chgRender()},cgdel:d=>{CG.splice(+d.i,1);chgRender()},
   ivpick:d=>{ivPick(nmA(d.id));$('iv_q').value='';$('iv_dd').hidden=true},icinc:d=>{IC[d.i].qte++;ivRender()},icdec:d=>{IC[d.i].qte=Math.max(0,IC[d.i].qte-1);ivRender()},icrm:d=>{IC.splice(+d.i,1);ivRender()},ivcancel:()=>{IVV=null;IC=[];IVID=null;ivRender()},
-  cgview:d=>{const c=CH.find(x=>x.id===d.id);modal('Bon '+c.numero+' — '+c.vendeur,table(['Article','Qté'],c.lignes.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.qte)}</td></tr>`))+(c.note?`<p class="mut">${esc(c.note)}</p>`:''),closeModal)},
+  cgview:d=>{const c=CH.find(x=>x.id===d.id);modal('Bon '+c.numero+' — '+c.vendeur,table(['Article','Qté'],c.lignes.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.qte)}</td></tr>`))+(c.note?`<p class="mut">${esc(c.note)}</p>`:'')+`<p><button class="btn g sm" data-act="cgprint" data-id="${c.id}">🖨️ Imprimer le bon de sortie</button></p>`,closeModal)},
   ivview:d=>{const i=IV.find(x=>x.id===d.id);modal('Clôture — '+i.vendeur,ivHtml(i),closeModal)},
   cgsend:async()=>{const v=$('cg_v').value,L=CG.filter(l=>l.qte>0).map(l=>({id:l.id,qte:l.qte}));if(!v)return toast('Choisissez un vendeur',1);if(!L.length)return toast('Ajoutez au moins un article',1);
     if(!confirm('Envoyer ce chargement ? Le stock central sera diminué.'))return;
-    try{const c=await rd(sb.rpc('creer_chargement',{p:{id:CGID||(CGID=uid()),vendeur_id:v,note:$('cg_n').value.trim(),lignes:L}}));CG=[];CGID=null;$('cg_n').value='';toast('Chargement '+c.numero+' envoyé');await loadAll();chgLoad()}catch(e){toast(e.message,1)}},
+    try{const c=await rd(sb.rpc('creer_chargement',{p:{id:CGID||(CGID=uid()),vendeur_id:v,note:$('cg_n').value.trim(),lignes:L}}));CG=[];CGID=null;$('cg_n').value='';toast('Chargement '+c.numero+' envoyé');await loadAll();chgLoad();if(confirm('Imprimer le bon de sortie maintenant ?'))printBS(c)}catch(e){toast(e.message,1)}},
   cginv:async d=>{try{const X=await rd(sb.rpc('apercu_cloture',{p_vendeur:d.v}));IVV=d.v;IC=[];IVID=uid();IVX={n:X.n,e:X.especes,c:X.cheque,k:X.credit};$('iv_ce').value='';$('iv_cc').value='';$('iv_n').value='';ivRender();$('cg_iv').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('iv_q').focus(),300)}catch(e){toast(e.message,1)}},
   ivvalid:async()=>{const v=VND.find(x=>x.id===IVV),st=SV.filter(s=>s.vendeur_id===IVV&&s.qte>0),un=st.filter(s=>!IC.some(c=>c.id===s.article_id)).length,ce=parseFloat($('iv_ce').value),cc=parseFloat($('iv_cc').value);
     if(isNaN(ce)||isNaN(cc))return toast('Saisissez les espèces et les chèques remis (0 si aucun)',1);
@@ -863,5 +867,40 @@ Object.assign(A,{
 });
 const lockAct=(n,fn)=>async(...a)=>{const bs=[...document.querySelectorAll('[data-act="'+n+'"]')];if(bs[0]?.disabled)return;bs.forEach(b=>b.disabled=true);try{return await fn(...a)}finally{bs.forEach(b=>b.disabled=false)}};
 A.cgsend=lockAct('cgsend',A.cgsend);A.ivvalid=lockAct('ivvalid',A.ivvalid);
+
+// ── Commission, journal par vendeur, bon de sortie, reset, clavier PC ──
+let PROFS=[];
+const commRate=id=>isAdmin()?Number(PROFS.find(p=>p.id===id)?.commission||0):(id===me.id?Number(me.commission||0):0);
+const comLabel=()=>isAdmin()?(J?.vid?'Commission ('+commRate(J.vid)+'%)':'Commission des vendeurs'):'Ma commission ('+Number(me.commission||0)+'%)';
+function jfilt(){const v=isAdmin()?$('jv').value:'';if(v){J.bl=J.bl.filter(b=>b.vendeur_id===v);J.rg=J.rg.filter(r=>r.vendeur_id===v)}J.vid=v}
+async function bsSave(){if(!isAdmin())return toast("Réservé à l'administrateur",1);if(!navigator.onLine)return toast('Connexion internet requise',1);
+  const h=$('bs_h').value.trim(),f=$('bs_f').value.trim(),{error}=await sb.from('parametres').upsert([{cle:'bs_entete',valeur:h},{cle:'bs_pied',valeur:f}],{onConflict:'cle'});
+  if(error)return toast(error.message,1);SET={...SET,bs_h:h,bs_f:f};saveLocal();toast('Bon de sortie : en-tête et pied enregistrés')}
+function printBS(c){if(!c)return;const hd=String(SET.bs_h||SET.entete||'').split('\n').map(x=>x.trim()).filter(Boolean),ft=String(SET.bs_f||'').split('\n').map(x=>x.trim()).filter(Boolean),L=c.lignes||[],tq=S(L,l=>Number(l.qte)),tv=S(L,l=>Number(l.qte)*Number(l.pv||0));
+  const w=window.open('','_blank');if(!w)return toast('Autorisez les fenêtres pop-up, puis cliquez sur 🖨️ dans la liste des bons',1);
+  w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Bon de sortie ${esc(c.numero)}</title><style>@page{size:A4;margin:14mm}body{font:13px/1.4 Arial,sans-serif;color:#000}h1{text-align:center;font-size:20px;margin:14px 0 4px}.c{text-align:center}.hd div{text-align:center;font-weight:700}.ft{margin-top:22px;text-align:center;font-size:12px;border-top:1px solid #000;padding-top:8px}.meta{display:flex;justify-content:space-between;gap:12px;margin:14px 0;font-size:14px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:5px 7px}th{background:#eee;text-align:left}td.n,th.n{text-align:right}.sg{display:flex;justify-content:space-between;margin-top:36px}.sg div{width:40%;border-top:1px solid #000;padding-top:4px;text-align:center}</style></head><body>`
+  +`<div class="hd">${hd.map(x=>`<div>${esc(x)}</div>`).join('')}</div><h1>BON DE SORTIE</h1><div class="c">N° ${esc(c.numero)} — ${dt(c.created_at)}</div>`
+  +`<div class="meta"><div><b>Vendeur :</b> ${esc(c.vendeur)}</div><div><b>Camion :</b> ${esc(c.immatriculation||'—')}</div></div>`
+  +`<table><tr><th>Réf.</th><th>Désignation</th><th class="n">Qté</th><th class="n">P.V.</th><th class="n">Valeur</th></tr>${L.map(l=>`<tr><td>${esc(l.reference||'')}</td><td>${esc(l.designation)}</td><td class="n">${r3(l.qte)}</td><td class="n">${fmt(l.pv||0)}</td><td class="n">${fmt(Number(l.qte)*Number(l.pv||0))}</td></tr>`).join('')}<tr><th colspan="2">TOTAL</th><th class="n">${r3(tq)}</th><th></th><th class="n">${fmt(tv)}</th></tr></table>`
+  +(c.note?`<p><b>Note :</b> ${esc(c.note)}</p>`:'')+`<div class="sg"><div>Magasinier</div><div>Vendeur / Chauffeur</div></div>`+(ft.length?`<div class="ft">${ft.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:'')+`</body></html>`);
+  w.document.close();w.focus();setTimeout(()=>w.print(),400)}
+function resetData(){if(!isAdmin())return toast("Réservé à l'administrateur",1);if(QUEUE.length)return toast("Synchronisez d'abord les opérations en attente",1);
+  modal('Réinitialiser toutes les données',`<p class="neg">⚠️ Tous les articles, clients, BL, règlements, chargements et clôtures seront supprimés définitivement. Les utilisateurs et les paramètres de l'onglet Admin sont conservés. Une sauvegarde est téléchargée avant.</p><div class="fg"><label>Tapez REINITIALISER pour confirmer</label><input id="rs_c" autocomplete="off"></div><div class="fg"><label>Mot de passe de votre compte</label><input id="rs_pw" type="password" autocomplete="current-password"></div>`,async()=>{
+    if($('rs_c').value.trim()!=='REINITIALISER')return toast('Tapez exactement REINITIALISER',1);const pw=$('rs_pw').value;if(!pw)return toast('Saisissez votre mot de passe',1);if(!navigator.onLine)return toast('Connexion internet requise',1);
+    const em=(await sb.auth.getUser()).data?.user?.email;if(!em)return toast('Session introuvable : reconnectez-vous',1);
+    const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return toast('Mot de passe incorrect',1);
+    if(!confirm('DERNIÈRE CONFIRMATION : supprimer toutes les données ?'))return;
+    if(!await backup())return toast('Sauvegarde impossible : réinitialisation annulée',1);
+    try{const n=await rd(sb.rpc('reset_donnees',{p_confirm:'REINITIALISER'}));closeModal();CG=[];IC=[];IVV=null;toast('Données réinitialisées ('+(n.articles||0)+' articles, '+(n.clients||0)+' clients, '+(n.bl||0)+' BL supprimés)');await loadAll()}catch(e){toast(e.message,1)}})}
+$('asort').onchange=renderArt;$('jv').onchange=loadJournal;
+// Clavier PC : flèches ↑↓ + Entrée dans les listes de recherche ; ↑↓ pour passer d'une quantité à l'autre
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||!t.closest||e.altKey||e.ctrlKey||e.metaKey)return;
+  const d=t.closest('.dd-wrap')?.querySelector('.dd');
+  if(d&&!d.hidden&&d.querySelector('.di')){const its=[...d.querySelectorAll('.di')];let i=its.findIndex(x=>x.classList.contains('hl'));
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();its[i]?.classList.remove('hl');i=e.key==='ArrowDown'?(i+1)%its.length:(i<=0?its.length-1:i-1);its[i].classList.add('hl');its[i].scrollIntoView({block:'nearest'});return}
+    if(e.key==='Enter'&&i>=0){e.preventDefault();e.stopPropagation();its[i].click();return}
+    if(e.key==='Escape'){d.hidden=true;return}}
+  if((e.key==='ArrowDown'||e.key==='ArrowUp')&&t.tagName==='INPUT'&&t.dataset){const k=['q','sq','cq','ic'].find(k=>t.dataset[k]!==undefined);
+    if(k){const L=[...document.querySelectorAll('input[data-'+(k==='sq'?'sq':k)+']')].filter(x=>x.offsetParent),i=L.indexOf(t),n=L[i+(e.key==='ArrowDown'?1:-1)];if(n){e.preventDefault();e.stopPropagation();n.focus();n.select()}}}},true);
 </script>
 </body></html>
