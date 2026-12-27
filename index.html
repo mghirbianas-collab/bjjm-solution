@@ -159,7 +159,7 @@ tr:hover td{background:#f8fafc}
 
 /* Modals & Overlays */
 .overlay{position:fixed;inset:0;background:rgba(20,34,48,.55);backdrop-filter:blur(3px);z-index:500;display:flex;align-items:center;justify-content:center;padding:14px}
-.modal{background:#fff;border-radius:16px;border:1px solid var(--line);width:100%;max-width:480px;max-height:921px;overflow:auto;padding:20px;box-shadow:0 20px 40px rgba(20,34,48,.2)}.modal h3{margin-bottom:14px;font-size:17px}
+.modal{background:#fff;border-radius:16px;border:1px solid var(--line);width:100%;max-width:480px;max-height:min(921px,90vh);overflow:auto;padding:20px;box-shadow:0 20px 40px rgba(20,34,48,.2)}.modal h3{margin-bottom:14px;font-size:17px}
 .mf{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.fg{margin-bottom:12px}.fg label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--muted)}
 
 /* Login screen */
@@ -188,10 +188,11 @@ tr:hover td{background:#f8fafc}
 <button class="btn g" style="width:100%;padding:11px;margin-top:4px">Se connecter</button></form></div></div>
 
 <div id="app" hidden>
-<div class="topnav"><b>🧾 BJJM <small style="font-size:10px;font-weight:500;color:#94a3b8">v7</small></b>
+<div class="topnav"><b>🧾 BJJM <small style="font-size:10px;font-weight:500;color:#94a3b8">v12</small></b>
 <button class="nb" data-go="cmd">➕ Vente</button><button class="nb" data-go="hist">📋 BL</button><button class="nb" data-go="art">📦 Articles</button><button class="nb" data-go="cli">👥 Clients</button><button class="nb" data-go="jr">📒 Journal</button><button class="nb" data-go="chg">🚚 Chargement</button><button class="nb adm" data-go="stk">📲 Stock</button><button class="nb adm" data-go="usr">⚙️ Admin</button>
 <span id="who"></span><button class="nb" id="inst" data-act="install" hidden>📲 Installer</button><button class="nb" id="net" data-act="sync" title="État du réseau — toucher pour synchroniser">🟢 En ligne</button><button class="nb" id="btb" data-act="btpair" title="Connecter l&#39;imprimante Bluetooth">🖨️</button><button class="nb" data-act="refresh">🔄</button><button class="nb" data-act="logout">Quitter</button></div>
 
+<div id="ac_alert" class="card" hidden style="background:#fef3c7;margin:10px"></div>
 <div id="p_cmd" class="page">
 <div id="eb" class="card" hidden style="background:#fef3c7"><div class="bar" style="margin:0"><h3 id="et"></h3><button class="btn s sm" data-act="cancel">Annuler la modification</button></div></div>
 <div class="card"><h3>👤 Client et paiement</h3><div style="display:flex;gap:6px"><input id="cl" list="cls" autocomplete="off" style="flex:1" placeholder="Nom du client (existant ou nouveau — vide = comptoir)"><button class="btn g" data-act="scan" data-t="cl" title="Scanner le QR code du client">📷</button></div><datalist id="cls"></datalist><div id="ci" class="mut" style="padding:4px 0"></div>
@@ -241,13 +242,19 @@ Tél : …"></textarea><div class="bar" style="margin:6px 0 0"><select id="sh_s"
 <div style="display:flex;gap:6px;margin-top:8px"><div class="dd-wrap" style="flex:1"><input id="iv_q" placeholder="Pointage : scannez ou cherchez un article…" autocomplete="off"><div id="iv_dd" class="dd" hidden></div></div><button class="btn g" data-act="scan" data-t="iv" title="Scanner avec la caméra">📷</button></div>
 <div id="iv_l"></div><div id="iv_u"></div>
 <h3 style="margin-top:14px">💰 Clôture de caisse</h3>
-<div class="fg"><label>Espèces remises par le vendeur</label><input id="iv_ce" type="number" step="any" min="0" placeholder="0"></div>
-<div class="fg"><label>Chèques remis par le vendeur</label><input id="iv_cc" type="number" step="any" min="0" placeholder="0"></div>
+<div class="fg"><label>Espèces remises à la clôture</label><input id="iv_ce" type="number" step="any" min="0" placeholder="0"></div>
+<div class="fg"><label>Chèques remis à la clôture</label><input id="iv_cc" type="number" step="any" min="0" placeholder="0"></div>
 <textarea id="iv_n" rows="2" placeholder="Note (facultatif)"></textarea>
 <div class="bar"><button class="btn g" data-act="ivvalid" style="flex:1;padding:13px">✅ Clôturer la journée</button><button class="btn s" data-act="ivcancel">Annuler</button></div></div>
+<div class="card"><h3 id="ac_title">💵 Acompte Rendu</h3>
+<div class="adm"><div class="fg"><label>Vendeur</label><select id="ac_v"></select></div><div class="fg"><label>Date de l&#39;opération</label><input type="date" id="ac_d"></div>
+<div class="fg"><label>Casier espèces (DT)</label><input id="ac_e" type="number" step="0.001" min="0" value="0" inputmode="decimal"></div>
+<div class="fg"><label>Casier chèques (DT)</label><input id="ac_c" type="number" step="0.001" min="0" value="0" inputmode="decimal"></div>
+<div class="bar"><button class="btn g" id="ac_btn" data-act="acsave" style="flex:1;padding:12px">✅ Confirmer</button><button class="btn s" id="ac_cancel" data-act="accancel" style="display:none">✖ Annuler</button></div></div>
+<div id="ac_l"></div></div>
 <div class="card"><h3>📦 Stock chez les vendeurs</h3><div id="cg_s"></div></div>
-<div class="card"><h3>🧾 Bons de chargement</h3><div id="cg_h"></div></div>
-<div class="card adm"><h3>📋 Clôtures de journée</h3><div id="cg_i"></div></div></div>
+<div class="card"><h3>🧾 Bons de chargement</h3><div class="bar"><label>Du <input type="date" id="cgf1" style="width:145px"></label><label>Au <input type="date" id="cgf2" style="width:145px"></label><button class="btn s sm" data-act="cgfall">Tout</button></div><div id="cg_h"></div></div>
+<div class="card adm"><h3>📋 Clôtures de journée</h3><div class="bar"><label>Du <input type="date" id="ivf1" style="width:145px"></label><label>Au <input type="date" id="ivf2" style="width:145px"></label><button class="btn s sm" data-act="ivfall">Tout</button></div><div id="cg_i"></div></div></div>
 <div id="p_cli" class="page"><div class="card"><div class="bar"><h3>👥 Clients <small id="cc"></small></h3><input id="cq" placeholder="🔍 Nom, code, tél., matricule…" style="width:200px"><button class="btn s sm" data-act="scan" data-t="cq" title="Scanner un code">📷</button><button class="btn s sm" id="cdb" data-act="cdebt">💳 Clients avec solde</button><button class="btn s sm adm" data-act="xl" data-t="clients">📤 Excel</button><button class="btn s sm adm" data-act="imp" data-t="clients">📥 Importer</button><button class="btn g sm" data-act="addC">➕ Nouveau</button></div><div id="cli"></div><div class="adm" style="margin-top:12px"><button class="btn r sm adm" data-act="delAll" data-t="clients">🗑️ Supprimer tous les clients</button></div></div></div>
 <input type="file" id="fi" accept=".xlsx,.xls,.csv" hidden><input type="file" id="fr" accept=".json,application/json" hidden>
 </div>
@@ -274,7 +281,7 @@ let me=null,articles=[],clients=[],bls=[],panier=[],editId=null,old={},okFn;
 const isAdmin=()=>me?.role==='admin';
 const rd=async q=>{const {data,error}=await q;if(error)throw error;return data};
 function toast(m,e){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:10px 18px;border-radius:8px;color:#fff;font-size:13px;z-index:999;max-width:90vw;background:'+(e?'#dc2626':'#2ecc71');document.body.append(t);setTimeout(()=>t.remove(),3800)}
-function modal(t,h,fn){$('mok').hidden=false;$('mt').textContent=t;$('mb').innerHTML=h;okFn=fn;$('ov').hidden=false}
+function modal(t,h,fn){const vue=fn===closeModal;$('mok').textContent=vue?'Fermer':'Valider';document.querySelector('#ov .mf [data-act="close"]').hidden=vue;$('mok').hidden=false;$('mt').textContent=t;$('mb').innerHTML=h;okFn=fn;$('ov').hidden=false}
 const closeModal=()=>{$('ov').hidden=true;qrStop()};
 const table=(h,r)=>r.length?`<div class="tw"><table><thead><tr>${h.map(x=>x==='#'?'<th class="adm"></th>':x.startsWith('*')?`<th class="adm">${x.slice(1)}</th>`:`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.join('')}</tbody></table></div>`:'<p class="mut">Aucun résultat</p>';
 
@@ -313,7 +320,7 @@ async function start(u){
   if(data&&data.actif===false){try{await sb.auth.signOut()}catch{}return toast("Compte désactivé : contactez l'administrateur",1)}
   QUEUE=(await IDB.get('queue').catch(()=>null))||[];
   $('login').hidden=true;$('app').hidden=false;document.body.classList.toggle('admin',isAdmin());
-  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v10';btRestore();applyTabs();go(Object.keys(TABS).find(tabOk)||'hist');cart();await loadAll();chkChg()}
+  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v12';btRestore();applyTabs();go(Object.keys(TABS).find(tabOk)||'hist');cart();await loadAll();chkChg();acNotif()}
 (async()=>{let r={};try{r=await sb.auth.getSession()}catch(e){r={error:e}}
   if(r.data?.session)return start(r.data.session.user);
   const u=await IDB.get('user').catch(()=>null);if(u&&(!navigator.onLine||isNet(r.error)))start(u)})();
@@ -801,8 +808,8 @@ const artLbl=a=>(a.reference?a.reference+' — ':'')+(a.designation||'');
 const lnm=l=>(l.reference?l.reference+' — ':'')+l.designation;
 const nmA=id=>articles.find(x=>x.id===id)||{};
 async function chgLoad(){try{const adm=isAdmin();
-  [SV,CH,IV,VND]=await Promise.all([rd(sb.from('stock_vendeur').select('*')),rd(sb.from('chargements').select('*').order('created_at',{ascending:false}).limit(50)),rd(sb.from('inventaires_vendeur').select('*').order('created_at',{ascending:false}).limit(30)),adm?rd(sb.from('profiles').select('id,nom').eq('mode_stock','camion').order('nom')):[]]);
-  chgRender()}catch(e){toast(e.message,1)}}
+  [SV,CH,IV,VND]=await Promise.all([rd(sb.from('stock_vendeur').select('*')),rd(sb.from('chargements').select('*').order('created_at',{ascending:false}).limit(500)),rd(ivQuery()),adm?rd(sb.from('profiles').select('id,nom').eq('mode_stock','camion').order('nom')):[]]);
+  await Promise.all([acLoad(),ecLoad()]);chgRender()}catch(e){toast(e.message,1)}}
 // ── Chargement : recherche / scan / pointage (même principe que la vente) ──
 function cgdd(list){const q=$('cg_q').value.trim(),l=list||(q?articles.filter(x=>match((x.reference||'')+' '+x.designation,q)).slice(0,40):[]);
   $('cg_dd').innerHTML=l.map(x=>`<div class="di" data-act="cgpick" data-id="${x.id}"><span><b>${esc(x.designation)}</b><br><small>${esc(x.reference)} · stock ${stk(x)}</small></span></div>`).join('');$('cg_dd').hidden=!l.length}
@@ -827,7 +834,7 @@ function ivAdd(code,ask){code=String(code||'').trim();if(!code)return false;cons
 function ivRender(){const rp=$('iv_rep')?$('iv_rep').checked:true,box=$('cg_iv');box.style.display=IVV?'':'none';if(!IVV)return;
   const v=VND.find(x=>x.id===IVV)||{nom:''},st=SV.filter(s=>s.vendeur_id===IVV&&s.qte>0),un=st.filter(s=>!IC.some(c=>c.id===s.article_id)),X=IVX;
   $('iv_h').textContent='📋 Clôture de journée — '+v.nom;
-  $('iv_s').innerHTML=`<p class="mut">Depuis la dernière clôture : ${X.n||0} BL · attendu en caisse : espèces <b>${fmt(X.e||0)}</b> · chèques <b>${fmt(X.c||0)}</b> · crédit ${fmt(X.k||0)}</p><p>💰 Total encaissé <b>${fmt(X.enc||0)}</b> − commission (${X.tx||0}%) <b>${fmt(X.com||0)}</b> = <b>À remettre : ${fmt(X.net||0)}</b><br><small class="mut">La commission est déduite des espèces attendues.</small></p><p><label><input type="checkbox" id="iv_rep" ${rp?'checked':''}> Reporter le stock compté dans un nouveau bon de chargement</label></p><p><button class="btn g sm" data-act="ivall">📋 Lister les articles du camion</button></p>`;
+  $('iv_s').innerHTML=`<p class="mut">Depuis la dernière clôture : ${X.n||0} BL · attendu en caisse : espèces <b>${fmt(X.e||0)}</b> · chèques <b>${fmt(X.c||0)}</b> · crédit ${fmt(X.k||0)}</p>${ivResume(X)}<p><label><input type="checkbox" id="iv_rep" ${rp?'checked':''}> Reporter le stock compté dans un nouveau bon de chargement</label></p><p><button class="btn g sm" data-act="ivall">📋 Lister les articles du camion</button></p>`;
   $('iv_l').innerHTML=IC.map((c,i)=>{const a=nmA(c.id),e=c.qte-ivTh(c.id);return `<div class="pi"><div class="pn"><b>${esc(a.designation)}</b><small>${esc(a.reference)} · chargé ${r3(ivTh(c.id))} · écart <span class="${e<0?'neg':''}">${r3(e)}</span></small></div><button class="q" data-act="icdec" data-i="${i}">−</button><input type="number" min="0" step="any" value="${c.qte}" data-ic="${i}"><button class="q" data-act="icinc" data-i="${i}">+</button><button class="btn r sm" data-act="icrm" data-i="${i}">✕</button></div>`}).join('');
   $('iv_u').innerHTML=un.length?'<p class="mut"><b>Non pointés (comptés 0) :</b> '+un.map(s=>esc(nmA(s.article_id).designation)+' ('+r3(s.qte)+')').join(' · ')+'</p>':''}
 function chgRender(){const by={};SV.forEach(s=>(by[s.vendeur_id]=by[s.vendeur_id]||[]).push(s));
@@ -836,15 +843,41 @@ function chgRender(){const by={};SV.forEach(s=>(by[s.vendeur_id]=by[s.vendeur_id
     $('cg_l').innerHTML=CG.map((l,i)=>{const a=nmA(l.id);const av=Number(a.stock)+Number(((CGEDIT&&CH.find(x=>x.id===CGEDIT)?.lignes)||[]).find(o=>o.id===l.id)?.qte||0);return `<div class="pi"><div class="pn"><b>${esc(a.designation)}</b><small>${esc(a.reference)} · <span class="${l.qte>av?'neg':''}">stock central ${r3(av)}</span></small></div><button class="q" data-act="cgdec" data-i="${i}">−</button><input type="number" min="0" step="any" value="${l.qte}" data-cq="${i}"><button class="q" data-act="cginc" data-i="${i}">+</button><button class="btn r sm" data-act="cgdel" data-i="${i}">✕</button></div>`}).join('');
     $('cg_t').textContent=CG.length+' article(s) · '+r3(S(CG,l=>l.qte))+' unité(s)';
     $('cg_s').innerHTML=table(['Vendeur','Articles','Pièces',''],VND.map(v=>{const l=(by[v.id]||[]).filter(s=>s.qte>0);return `<tr><td><b>${esc(v.nom)}</b></td><td>${l.length}</td><td>${r3(S(l,s=>Number(s.qte)))}</td><td><button class="btn g sm" data-act="cginv" data-v="${v.id}">📋 Clôture</button></td></tr>`}));
-    $('cg_i').innerHTML=table(['Date','Vendeur','Écart stock (PV)','Écart caisse',''],IV.map(i=>{const e=i.caisse?.ecart||{},ec=Number(e.especes||0)+Number(e.cheque||0);return `<tr><td>${dt(i.created_at)}</td><td>${esc(i.vendeur)}</td><td class="${i.ecart_valeur<0?'neg':''}">${fmt(i.ecart_valeur)}</td><td class="${ec<0?'neg':''}">${fmt(ec)}</td><td><button class="btn s sm" data-act="ivview" data-id="${i.id}">👁️</button></td></tr>`}));
+    const il=pgSlice('cgi',IV,$('ivf1').value+'|'+$('ivf2').value,10);
+    $('cg_i').innerHTML=(IV.length?il.map(i=>{const e=i.caisse?.ecart||{},ec=Number(e.especes||0)+Number(e.cheque||0);return `<div class="pi"><div class="pn"><b>${esc(i.vendeur)}</b><small>${dt(i.created_at)} · stock <span class="${ecReste(i)>0?'neg':''}">${fmt(i.ecart_valeur)}</span>${i.ecart_valeur<0?(ecReste(i)>0?' (reste '+fmt(ecReste(i))+')':' ✅ réglé'):''} · caisse <span class="${ec<0?'neg':''}">${fmt(ec)}</span></small></div><button class="btn s sm" data-act="ivview" data-id="${i.id}">👁️</button></div>`}).join('')+pgBar('cgi',IV.length,10):'<p class="mut">Aucune clôture sur cette période</p>');
     ivRender()}
   else $('cg_s').innerHTML=table(['Article','Qté'],(by[me.id]||[]).filter(s=>s.qte>0).map(s=>`<tr><td>${esc(artLbl(nmA(s.article_id)))}</td><td>${r3(s.qte)}</td></tr>`));
-  $('cg_h').innerHTML=table(['N°','Date','Vendeur','État','Lignes',''],CH.map(c=>{const p=c.statut==='en_attente',mine=c.vendeur_id===me.id,adm=isAdmin();
-    return `<tr><td>${esc(c.numero)}</td><td>${fdate(c.date_bon||c.created_at)}</td><td>${esc(c.vendeur)}</td><td>${p?'<span class="neg">⏳ À confirmer</span>':'✅ Confirmé'}</td><td>${c.lignes.length}</td><td><button class="btn s sm" data-act="cgview" data-id="${c.id}">👁️</button> <button class="btn s sm" data-act="cgprint" data-id="${c.id}" title="Imprimer">🖨️</button> <button class="btn s sm" data-act="cgpdf" data-id="${c.id}" title="Télécharger en PDF">📄</button> <button class="btn s sm" data-act="cgtick" data-id="${c.id}" title="Ticket">🧾</button>${adm?` <button class="btn s sm" data-act="cgdate" data-id="${c.id}" title="Changer la date">📅</button>`:''}${adm&&p?` <button class="btn s sm" data-act="cgedit" data-id="${c.id}" title="Modifier le bon">✏️</button>`:''}${p&&mine?` <button class="btn g sm" data-act="cgconf" data-id="${c.id}">✅ Confirmer</button>`:''}</td></tr>`}))}
-function ivHtml(i){const v=i.ventes||{},c=i.caisse||{},a=c.attendu||{},r=c.remis||{},e=c.ecart||{};
-  return `<p class="mut">${dt(i.created_at)} · Ventes : espèces ${fmt(v.especes||0)} · chèques ${fmt(v.cheque||0)} · crédit ${fmt(v.credit||0)}</p>`
-  +(c.commission!==undefined?`<p>Encaissé ${fmt(c.encaisse)} − commission (${c.taux}%) ${fmt(c.commission)} = <b>à remettre ${fmt(c.a_remettre)}</b></p>`:'')+(c.attendu?`<p>💰 Caisse — espèces : attendu ${fmt(a.especes)} · remis ${fmt(r.especes)} · écart <b class="${e.especes<0?'neg':''}">${fmt(e.especes)}</b><br>Chèques : attendu ${fmt(a.cheque)} · remis ${fmt(r.cheque)} · écart <b class="${e.cheque<0?'neg':''}">${fmt(e.cheque)}</b></p>`:'')
-  +table(['Article','Chargé','Compté','Écart'],i.lignes.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.theorique)}</td><td>${r3(l.compte)}</td><td class="${l.ecart<0?'neg':''}">${r3(l.ecart)}</td></tr>`))+`<p><b>Écart de stock (prix de vente) : ${fmt(i.ecart_valeur)}</b></p><p><button class="btn g sm" data-act="ivtick" data-id="${i.id}">🧾 Ticket</button></p>`}
+  const f1=$('cgf1').value,f2=$('cgf2').value,fl=CH.filter(c=>{if(c.statut==='en_attente')return true;const d=ymd(new Date(c.date_bon||c.created_at));return (!f1||d>=f1)&&(!f2||d<=f2)});
+  $('cg_h').innerHTML=fl.length?pgSlice('cgh',fl,f1+'|'+f2,10).map(c=>{const p=c.statut==='en_attente';return `<div class="pi"><div class="pn"><b>${esc(c.numero)}</b> ${p?'<span class="neg">⏳</span>':'✅'}<small>${fdate(c.date_bon||c.created_at)} · ${esc(c.vendeur)} · ${c.lignes.length} ligne(s)</small></div><button class="btn s sm" data-act="cgview" data-id="${c.id}">👁️</button> <button class="btn s sm" data-act="cgprint" data-id="${c.id}" title="Imprimer">🖨️</button>${p&&c.vendeur_id===me.id?` <button class="btn g sm" data-act="cgconf" data-id="${c.id}">✅ Confirmer</button>`:''}</div>`}).join('')+pgBar('cgh',fl.length,10):'<p class="mut">Aucun bon sur cette période</p>';
+  acRender()}
+const kv=(l,v,c='')=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:3px 0"><span>${l}</span><b class="${c}" style="white-space:nowrap">${v}</b></div>`;
+const bloc=(t,h)=>`<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13px"><div style="font-weight:700;margin-bottom:4px">${t}</div>${h}</div>`;
+const artE=l=>`<div class="pi" style="margin-bottom:6px"><div class="pn" style="min-width:0"><b>${esc(l.designation)}</b><small>${esc(l.reference||'')} · chargé ${r3(l.theorique)} · compté ${r3(l.compte)}</small></div><b class="${l.ecart<0?'neg':''}">${l.ecart>0?'+':''}${r3(l.ecart)}</b></div>`;
+function ivHtml(i){const v=i.ventes||{},c=i.caisse||{},a=c.attendu||{},r=c.remis||{},e=c.ecart||{},x=i._x||{ac:{e:0,c:0},pay:[]},ac=x.ac,
+    ko=i.lignes.filter(l=>Number(l.ecart)!==0),ok=i.lignes.filter(l=>Number(l.ecart)===0),reste=ecReste(i);
+  let h=`<p class="mut" style="padding:0 0 8px">${dt(i.created_at)} · Ventes : espèces ${fmt(v.especes||0)} · chèques ${fmt(v.cheque||0)} · crédit ${fmt(v.credit||0)}</p>`;
+  if(c.commission!==undefined)h+=bloc('💰 Montant à remettre',kv('Encaissé',fmt(c.encaisse))+kv('Commission '+c.taux+'%','− '+fmt(c.commission))+kv('Acomptes déjà reçus','− '+fmt(ac.e+ac.c))+kv('À remettre à la clôture',fmt(c.a_remettre-ac.e-ac.c)));
+  if(c.attendu)for(const [t,k,m] of [['💵 Espèces','especes',ac.e],['🧾 Chèques','cheque',ac.c]])h+=bloc(t,kv('Attendu',fmt(a[k]))+kv('Acompte déjà reçu',fmt(m))+kv('Remis à la clôture',fmt(r[k]-m))+kv('Écart',fmt(e[k]),e[k]<0?'neg':''));
+  h+=bloc('📦 Écart de stock (prix de vente)',kv('Montant',fmt(i.ecart_valeur),reste>0?'neg':'')+(ko.length?ko.map(artE).join(''):'<p class="mut">Aucun article en écart</p>')+(ok.length?`<details><summary class="mut">${ok.length} article(s) sans écart</summary>${ok.map(artE).join('')}</details>`:''));
+  if(Number(i.ecart_valeur)<0)h+=bloc(reste>0?'💳 Règlement de l’écart':'✅ Écart réglé',
+    x.pay.map(y=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:3px 0"><span>${fd(y.date_op)} · ${MT[y.mode]} <b>${fmt(y.montant)}</b></span>${isAdmin()?`<button class="btn r sm" data-act="ecdel" data-id="${y.id}" data-inv="${i.id}" title="Annuler ce règlement">✕</button>`:''}</div>`).join('')
+    +(reste>0?kv('Reste à payer',fmt(reste),'neg')+(isAdmin()&&!ECERR?`<div class="fg"><label>Montant payé (DT)</label><input id="ec_m" type="number" step="0.001" min="0" value="${reste}" inputmode="decimal"></div><div class="fg"><label>Mode</label><select id="ec_mode"><option value="especes">💵 Espèces</option><option value="cheque">🧾 Chèque</option></select></div><div class="fg"><label>Date</label><input id="ec_d" type="date" value="${ymd(new Date())}"></div><button class="btn g" data-act="ecpay" data-id="${i.id}" style="width:100%;padding:11px">✅ Régler</button>`:''):'')
+    +(ECERR?`<p class="neg">${esc(ECERR)}</p>`:''));
+  return h+`<p><button class="btn g sm" data-act="ivtick" data-id="${i.id}">🧾 Ticket</button></p>`}
+// ── Règlement des écarts de stock + acomptes rattachés à une clôture ──
+let EC=[],ECERR='';
+async function ecLoad(){try{EC=await rd(sb.from('reglements_ecart').select('*').order('created_at',{ascending:false}).limit(1000));ECERR=''}
+  catch(e){EC=[];ECERR=isNet(e)?'Connexion internet requise':'Règlement indisponible : exécutez le script supabase-acompte.sql ('+e.message+')'}}
+const ecReste=i=>Math.max(0,r3(-Number(i.ecart_valeur||0)-S(EC.filter(x=>x.inventaire_id===i.id),x=>x.montant)));
+async function acDeCloture(i){try{const prev=(await rd(sb.from('inventaires_vendeur').select('created_at').eq('vendeur_id',i.vendeur_id).lt('created_at',i.created_at).order('created_at',{ascending:false}).limit(1)))[0]?.created_at;
+    const l=(await rd(sb.from('acomptes').select('*').eq('vendeur_id',i.vendeur_id).eq('statut','valide'))).filter(x=>new Date(x.valide_le)<=new Date(i.created_at)&&(!prev||new Date(x.valide_le)>new Date(prev)));
+    return {e:r3(S(l,x=>x.especes)),c:r3(S(l,x=>x.cheque))}}catch(e){toast('Acomptes non chargés : '+e.message,1);return {e:0,c:0}}}
+async function ivView(i,titre){await ecLoad();i._x={ac:await acDeCloture(i),pay:EC.filter(x=>x.inventaire_id===i.id)};IVLAST=i;modal(titre||'Clôture — '+i.vendeur,ivHtml(i),closeModal)}
+const ivFind=id=>IV.find(x=>x.id===id)||(IVLAST?.id===id?IVLAST:null);
+async function ecPay(id){const i=ivFind(id);if(!i)return;const m=r3(num($('ec_m').value)),mode=$('ec_mode').value,d=$('ec_d').value;
+  await ecLoad();const reste=ecReste(i);if(!(m>0))return toast('Saisissez le montant payé',1);if(m>reste)return toast('Le montant dépasse le reste à payer ('+fmt(reste)+')',1);if(!d)return toast('Choisissez la date',1);
+  if(!confirm('Enregistrer le règlement de '+fmt(m)+' ('+MT[mode]+') par '+i.vendeur+' ?'))return;
+  try{await rd(sb.from('reglements_ecart').insert({inventaire_id:i.id,vendeur_id:i.vendeur_id,montant:m,mode,date_op:d}));toast('Règlement enregistré');await ivView(i);chgRender()}catch(e){toast(e.message,1)}}
 $('cg_q').oninput=()=>cgdd();$('cg_q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(cgAdd($('cg_q').value,true)){$('cg_q').value='';$('cg_dd').hidden=true}}};
 $('iv_q').oninput=()=>ivdd();$('iv_q').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(ivAdd($('iv_q').value,true)){$('iv_q').value='';$('iv_dd').hidden=true}}};
 document.addEventListener('change',e=>{const t=e.target.dataset||{},v=Math.max(0,parseFloat(e.target.value)||0);if(t.cq!==undefined){CG[t.cq].qte=v;chgRender()}if(t.ic!==undefined){IC[t.ic].qte=v;ivRender()}});
@@ -854,22 +887,23 @@ Object.assign(A,{
   usrnew:()=>usrOpen(),usredit:d=>usrOpen(USERS.find(x=>x.id===d.id)),usrdel:d=>usrDel(d.id),
   cgpick:d=>{cgPick(nmA(d.id));$('cg_q').value='';$('cg_dd').hidden=true},cginc:d=>{CG[d.i].qte++;chgRender()},cgdec:d=>{CG[d.i].qte=Math.max(0,CG[d.i].qte-1);chgRender()},cgdel:d=>{CG.splice(+d.i,1);chgRender()},
   ivpick:d=>{ivPick(nmA(d.id));$('iv_q').value='';$('iv_dd').hidden=true},icinc:d=>{IC[d.i].qte++;ivRender()},icdec:d=>{IC[d.i].qte=Math.max(0,IC[d.i].qte-1);ivRender()},icrm:d=>{IC.splice(+d.i,1);ivRender()},ivcancel:()=>{IVV=null;IC=[];IVID=null;ivRender()},
-  cgview:d=>{const c=CH.find(x=>x.id===d.id),p=c.statut==='en_attente';modal('Bon '+c.numero+' — '+c.vendeur,`<p class="mut">${fdate(c.date_bon||c.created_at)} · Camion : ${esc(c.immatriculation||'—')} · ${p?'⏳ en attente de confirmation du vendeur':'✅ confirmé'+(c.confirme_le?' le '+dt(c.confirme_le):'')}</p>`+table(['Article','Qté'],c.lignes.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.qte)}</td></tr>`))+(c.total_camion?.length?'<p><b>Total dans le camion après ce chargement</b></p>'+table(['Article','Qté totale'],c.total_camion.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.qte)}</td></tr>`)):'')+(c.note?`<p class="mut">${esc(c.note)}</p>`:'')+`<p><button class="btn g sm" data-act="cgprint" data-id="${c.id}">🖨️ Imprimer</button> <button class="btn s sm" data-act="cgpdf" data-id="${c.id}">📄 PDF</button> <button class="btn g sm" data-act="cgtick" data-id="${c.id}">🧾 Ticket</button></p>`,closeModal)},
+  cgview:d=>{const c=CH.find(x=>x.id===d.id),p=c.statut==='en_attente';modal('Bon '+c.numero+' — '+c.vendeur,`<p class="mut">${fdate(c.date_bon||c.created_at)} · Camion : ${esc(c.immatriculation||'—')} · ${p?'⏳ en attente de confirmation du vendeur':'✅ confirmé'+(c.confirme_le?' le '+dt(c.confirme_le):'')}</p>`+table(['Article','Qté'],c.lignes.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.qte)}</td></tr>`))+(c.total_camion?.length?'<p><b>Total dans le camion après ce chargement</b></p>'+table(['Article','Qté totale'],c.total_camion.map(l=>`<tr><td>${esc(lnm(l))}</td><td>${r3(l.qte)}</td></tr>`)):'')+(c.note?`<p class="mut">${esc(c.note)}</p>`:'')+`<p><button class="btn g sm" data-act="cgprint" data-id="${c.id}">🖨️ Imprimer</button> <button class="btn s sm" data-act="cgpdf" data-id="${c.id}">📄 PDF</button> <button class="btn g sm" data-act="cgtick" data-id="${c.id}">🧾 Ticket</button>${isAdmin()?` <button class="btn s sm" data-act="cgdate" data-id="${c.id}">📅 Date</button>`:''}${isAdmin()&&p?` <button class="btn s sm" data-act="cgedit" data-id="${c.id}">✏️ Modifier</button>`:''}</p>`,closeModal)},
   cgpdf:d=>pdfBS(CH.find(x=>x.id===d.id)),cgcancel:()=>cgReset(),
-  cgedit:d=>{const c=CH.find(x=>x.id===d.id);if(!c||c.statut!=='en_attente')return toast('Bon déjà confirmé : modification impossible',1);CGEDIT=c.id;CGID=null;CG=c.lignes.map(l=>({id:l.id,qte:Number(l.qte)}));chgRender();$('cg_v').value=c.vendeur_id;$('cg_d').value=ymd(new Date(c.date_bon||c.created_at));$('cg_n').value=c.note||'';cgModeUI();$('cg_title').scrollIntoView({behavior:'smooth'})},
+  cgedit:d=>{const c=CH.find(x=>x.id===d.id);if(!c||c.statut!=='en_attente')return toast('Bon déjà confirmé : modification impossible',1);closeModal();CGEDIT=c.id;CGID=null;CG=c.lignes.map(l=>({id:l.id,qte:Number(l.qte)}));chgRender();$('cg_v').value=c.vendeur_id;$('cg_d').value=ymd(new Date(c.date_bon||c.created_at));$('cg_n').value=c.note||'';cgModeUI();$('cg_title').scrollIntoView({behavior:'smooth'})},
   cgdate:d=>{const c=CH.find(x=>x.id===d.id);modal('📅 Date du bon '+c.numero,`<div class="fg"><label>Date du bon de sortie</label><input id="cgd_v" type="date" value="${ymd(new Date(c.date_bon||c.created_at))}"></div>`,async()=>{const v=$('cgd_v').value;if(!v)return toast('Choisissez une date',1);try{await rd(sb.rpc('date_chargement',{p_id:c.id,p_date:v}));closeModal();toast('Date modifiée');chgLoad()}catch(e){toast(e.message,1)}})},
   cgconf:async d=>{if(!confirm('Confirmer la réception de ce chargement ? Les articles seront ajoutés à votre stock.'))return;try{await rd(sb.rpc('confirmer_chargement',{p_id:d.id}));toast('Chargement confirmé : le stock est disponible');await loadAll();chgLoad()}catch(e){toast(e.message,1)}},
-  ivview:d=>{const i=IV.find(x=>x.id===d.id);modal('Clôture — '+i.vendeur,ivHtml(i),closeModal)},
+  ivview:d=>ivView(ivFind(d.id)),
   cgsend:async()=>{const v=$('cg_v').value,L=CG.filter(l=>l.qte>0).map(l=>({id:l.id,qte:l.qte})),dte=$('cg_d').value,note=$('cg_n').value.trim(),edit=!!CGEDIT;if(!v)return toast('Choisissez un vendeur',1);if(!L.length)return toast('Ajoutez au moins un article',1);if(!dte)return toast('Choisissez la date du bon',1);
     if(!confirm(edit?'Enregistrer les modifications de ce bon ?':'Envoyer ce chargement ? Le stock central est réservé ; le vendeur devra le confirmer pour pouvoir vendre.'))return;
     try{const c=await rd(edit?sb.rpc('modifier_chargement',{p_id:CGEDIT,p:{vendeur_id:v,note,date:dte,lignes:L}}):sb.rpc('creer_chargement',{p:{id:CGID||(CGID=uid()),vendeur_id:v,note,date:dte,lignes:L}}));
-      cgReset();toast('Bon '+c.numero+(edit?' modifié':' envoyé au vendeur'));await loadAll();chgLoad();if(confirm('Imprimer le bon de sortie maintenant ?'))printBS(c)}catch(e){toast(e.message,1)}},
-  cginv:async d=>{try{const X=await rd(sb.rpc('apercu_cloture',{p_vendeur:d.v}));IVV=d.v;IC=[];IVID=uid();IVX={n:X.n,e:X.especes,c:X.cheque,k:X.credit,enc:X.encaisse,com:X.commission,tx:X.taux,net:X.a_remettre};$('iv_ce').value='';$('iv_cc').value='';$('iv_n').value='';ivRender();$('cg_iv').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('iv_q').focus(),300)}catch(e){toast(e.message,1)}},
+      cgReset();toast('Bon '+c.numero+(edit?' modifié':' envoyé au vendeur'));await loadAll();await chgLoad();if(confirm('Imprimer le bon de sortie maintenant ?'))printBS(CH.find(x=>x.id===c.id)||c)}catch(e){toast(e.message,1)}},
+  cginv:async d=>{try{const X=await rd(sb.rpc('apercu_cloture',{p_vendeur:d.v}));IVV=d.v;IC=[];IVID=uid();IVX={n:X.n,e:X.especes,c:X.cheque,k:X.credit,enc:X.encaisse,com:X.commission,tx:X.taux,net:X.a_remettre,ac:await acSolde(d.v)};$('iv_ce').value='';$('iv_cc').value='';$('iv_n').value='';ivRender();$('cg_iv').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('iv_q').focus(),300)}catch(e){toast(e.message,1)}},
   ivvalid:async()=>{const v=VND.find(x=>x.id===IVV),st=SV.filter(s=>s.vendeur_id===IVV&&s.qte>0),un=st.filter(s=>!IC.some(c=>c.id===s.article_id)).length,ce=parseFloat($('iv_ce').value),cc=parseFloat($('iv_cc').value);
     if(isNaN(ce)||isNaN(cc))return toast('Saisissez les espèces et les chèques remis (0 si aucun)',1);
-    if(!confirm('Clôturer la journée de '+v.nom+' ?'+(un?'\n'+un+' article(s) non pointé(s) seront comptés 0.':'')+'\nLe reste compté retourne au stock central.'))return;
-    try{const r=await rd(sb.rpc('inventaire_vendeur',{p:{id:IVID||(IVID=uid()),vendeur_id:IVV,note:$('iv_n').value.trim(),caisse:{especes:ce,cheque:cc},reporter:$('iv_rep')?.checked!==false,lignes:st.map(s=>({id:s.article_id,compte:IC.find(c=>c.id===s.article_id)?.qte||0}))}}));
-      IVLAST=r;IVV=null;IC=[];IVID=null;modal('Clôture enregistrée — '+v.nom,ivHtml(r),closeModal);await loadAll();chgLoad()}catch(e){toast(e.message,1)}}
+    let ac;try{ac=await acSolde(IVV)}catch(e){return toast(e.message,1)}
+    if(!confirm('Clôturer la journée de '+v.nom+' ?'+(ac.e||ac.c?'\nAcomptes déjà déduits : espèces '+fmt(ac.e)+', chèques '+fmt(ac.c):'')+(ac.att?'\n⚠️ '+ac.att+' acompte(s) non validé(s) par le vendeur : non comptés.':'')+(un?'\n'+un+' article(s) non pointé(s) seront comptés 0.':'')+'\nLe reste compté retourne au stock central.'))return;
+    try{const r=await rd(sb.rpc('inventaire_vendeur',{p:{id:IVID||(IVID=uid()),vendeur_id:IVV,note:[$('iv_n').value.trim(),ac.e||ac.c?'Acomptes inclus : espèces '+fmt(ac.e)+', chèques '+fmt(ac.c):''].filter(Boolean).join(' · '),caisse:{especes:r3(ce+ac.e),cheque:r3(cc+ac.c)},reporter:$('iv_rep')?.checked!==false,lignes:st.map(s=>({id:s.article_id,compte:IC.find(c=>c.id===s.article_id)?.qte||0}))}}));
+      r.vendeur_id=r.vendeur_id||IVV;IVV=null;IC=[];IVID=null;await ivView(r,'Clôture enregistrée — '+v.nom);await loadAll();chgLoad()}catch(e){toast(e.message,1)}}
 });
 const lockAct=(n,fn)=>async(...a)=>{const bs=[...document.querySelectorAll('[data-act="'+n+'"]')];if(bs[0]?.disabled)return;bs.forEach(b=>b.disabled=true);try{return await fn(...a)}finally{bs.forEach(b=>b.disabled=false)}};
 A.cgsend=lockAct('cgsend',A.cgsend);A.ivvalid=lockAct('ivvalid',A.ivvalid);
@@ -885,7 +919,7 @@ async function bsSave(){if(!isAdmin())return toast("Réservé à l'administrateu
   const h=$('bs_h').value.trim(),f=$('bs_f').value.trim(),st={};for(const k of['h','f'])st[k]={sz:+$('bs_'+k+'s').value,a:$('bs_'+k+'a').value,b:$('bs_'+k+'b').checked?1:0};
   const {error}=await sb.from('parametres').upsert([{cle:'bs_entete',valeur:h},{cle:'bs_pied',valeur:f},{cle:'bs_style',valeur:JSON.stringify(st)}],{onConflict:'cle'});
   if(error)return toast(error.message,1);SET={...SET,bs_h:h,bs_f:f,bs_st:st};saveLocal();toast('Bon de sortie : en-tête, pied et mise en forme enregistrés')}
-function bsData(c){const ln=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean),L=c.lignes||[];return {hd:ln(SET.bs_h||SET.entete),ft:ln(SET.bs_f),sh:bsSt('h'),sf:bsSt('f'),L,tq:S(L,l=>Number(l.qte)),tv:S(L,l=>Number(l.qte)*Number(l.pv||0)),date:fdate(c.date_bon||c.created_at)}}
+function bsData(c){const ln=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean),L=camion(c);return {hd:ln(SET.bs_h||SET.entete),ft:ln(SET.bs_f),sh:bsSt('h'),sf:bsSt('f'),L,tq:S(L,l=>Number(l.qte)),tv:S(L,l=>Number(l.qte)*Number(l.pv||0)),date:fdate(c.date_bon||c.created_at)}}
 function cgModeUI(){const c=CGEDIT&&CH.find(x=>x.id===CGEDIT);$('cg_title').textContent=c?'✏️ Modifier le bon '+c.numero:'🚚 Nouveau bon de chargement';$('cg_btn').textContent=c?'💾 Enregistrer les modifications':'📤 Envoyer le chargement';$('cg_cancel').style.display=c?'':'none'}
 function cgReset(){CG=[];CGID=null;CGEDIT=null;$('cg_n').value='';$('cg_d').value=ymd(new Date());cgModeUI();chgRender()}
 async function chkChg(){if(me.mode_stock!=='camion')return;try{const r=await rd(sb.from('chargements').select('numero').eq('statut','en_attente'));if(r.length)toast('🚚 '+r.length+' bon(s) de chargement à confirmer : onglet Chargement')}catch{}}
@@ -893,14 +927,14 @@ async function hRange(){const a=$('hd1').value,b=$('hd2').value;if(a&&b&&navigat
 function printBS(c){if(!c)return;const B=bsData(c),css=t=>`font-size:${t.sz}pt;font-weight:${t.b?700:400};text-align:${ALG[t.a]}`,fh=(B.ft.length||1)*B.sf.sz*1.5+16;
   const w=window.open('','_blank');if(!w)return toast('Autorisez les fenêtres pop-up, puis cliquez sur 🖨️ dans la liste des bons',1);
   w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Bon de sortie ${esc(c.numero)}</title><style>@page{size:A4;margin:12mm 14mm}body{font:13px/1.4 Arial,sans-serif;color:#000;margin:0;padding-bottom:${fh}pt}h1{text-align:center;font-size:20px;margin:14px 0 4px}.c{text-align:center}.meta{display:flex;justify-content:space-between;gap:12px;margin:14px 0;font-size:14px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:5px 7px}th{background:#eee;text-align:left}td.n,th.n{text-align:right}.sg{display:flex;justify-content:space-between;margin-top:36px}.sg div{width:40%;border-top:1px solid #000;padding-top:4px;text-align:center}.ft{position:fixed;left:0;right:0;bottom:0;border-top:1px solid #000;padding-top:6px;background:#fff}</style></head><body>`
-  +`<div style="${css(B.sh)}">${B.hd.map(x=>`<div>${esc(x)}</div>`).join('')}</div><h1>BON DE SORTIE</h1><div class="c">N° ${esc(c.numero)} — ${B.date}</div>`
+  +`<div style="${css(B.sh)}">${B.hd.map(x=>`<div>${esc(x)}</div>`).join('')}</div><h1>BON DE SORTIE</h1><div class="c">Total des articles dans le camion<br>N° ${esc(c.numero)} — ${B.date}</div>`
   +`<div class="meta"><div><b>Vendeur :</b> ${esc(c.vendeur)}</div><div><b>Camion :</b> ${esc(c.immatriculation||'—')}</div></div>`
   +`<table><tr><th>Réf.</th><th>Désignation</th><th class="n">Qté</th><th class="n">P.V.</th><th class="n">Valeur</th></tr>${B.L.map(l=>`<tr><td>${esc(l.reference||'')}</td><td>${esc(l.designation)}</td><td class="n">${r3(l.qte)}</td><td class="n">${fmt(l.pv||0)}</td><td class="n">${fmt(Number(l.qte)*Number(l.pv||0))}</td></tr>`).join('')}<tr><th colspan="2">TOTAL</th><th class="n">${r3(B.tq)}</th><th></th><th class="n">${fmt(B.tv)}</th></tr></table>`
   +(c.note?`<p><b>Note :</b> ${esc(c.note)}</p>`:'')+`<div class="sg"><div>Magasinier</div><div>Vendeur / Chauffeur</div></div>`+(B.ft.length?`<div class="ft" style="${css(B.sf)}">${B.ft.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:'')+`</body></html>`);
   w.document.close();w.focus();setTimeout(()=>w.print(),400)}
 function pdfBS(c){if(!c)return;const {jsPDF}=window.jspdf,d=new jsPDF(),B=bsData(c),W=210,M=14,AX={l:M,c:W/2,r:W-M},LH=t=>t.sz*0.3528*1.4,pf=v=>String(fmt(v)).replace(/[\u00a0\u202f]/g,' ');
   let y=16;d.setFont('helvetica',B.sh.b?'bold':'normal');d.setFontSize(B.sh.sz);B.hd.forEach(t=>{d.text(t,AX[B.sh.a],y,{align:ALG[B.sh.a]});y+=LH(B.sh)});
-  y+=4;d.setFont('helvetica','bold');d.setFontSize(18);d.text('BON DE SORTIE',W/2,y,{align:'center'});y+=7;d.setFont('helvetica','normal');d.setFontSize(10);d.text('N° '+c.numero+' — '+B.date,W/2,y,{align:'center'});y+=9;
+  y+=4;d.setFont('helvetica','bold');d.setFontSize(18);d.text('BON DE SORTIE',W/2,y,{align:'center'});y+=7;d.setFont('helvetica','normal');d.setFontSize(10);d.text('N° '+c.numero+' — '+B.date,W/2,y,{align:'center'});y+=5;d.text('Total des articles dans le camion',W/2,y,{align:'center'});y+=9;
   d.setFontSize(11);d.text('Vendeur : '+c.vendeur,M,y);d.text('Camion : '+(c.immatriculation||'—'),W-M,y,{align:'right'});y+=4;
   const fh=B.ft.length?B.ft.length*LH(B.sf)+7:0;
   d.autoTable({startY:y,head:[['Réf.','Désignation',{content:'Qté',styles:{halign:'right'}},{content:'P.V.',styles:{halign:'right'}},{content:'Valeur',styles:{halign:'right'}}]],body:B.L.map(l=>[l.reference||'',l.designation,String(r3(l.qte)),pf(l.pv||0),pf(Number(l.qte)*Number(l.pv||0))]),foot:[['','TOTAL',{content:String(r3(B.tq)),styles:{halign:'right'}},'',{content:pf(B.tv),styles:{halign:'right'}}]],showFoot:'lastPage',styles:{fontSize:9},headStyles:{fillColor:[30,45,61]},footStyles:{fillColor:[230,230,230],textColor:0,fontStyle:'bold'},columnStyles:{2:{halign:'right'},3:{halign:'right'},4:{halign:'right'}},margin:{left:M,right:M,bottom:fh+18}});
@@ -915,7 +949,7 @@ function resetData(){if(!isAdmin())return toast("Réservé à l'administrateur",
     const {error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)return toast('Mot de passe incorrect',1);
     if(!confirm('DERNIÈRE CONFIRMATION : supprimer toutes les données ?'))return;
     if(!await backup())return toast('Sauvegarde impossible : réinitialisation annulée',1);
-    try{const n=await rd(sb.rpc('reset_donnees',{p_confirm:'REINITIALISER'}));closeModal();CG=[];IC=[];IVV=null;toast('Données réinitialisées ('+(n.articles||0)+' articles, '+(n.clients||0)+' clients, '+(n.bl||0)+' BL supprimés)');await loadAll()}catch(e){toast(e.message,1)}})}
+    try{const n=await rd(sb.rpc('reset_donnees',{p_confirm:'REINITIALISER'}));await sb.from('acomptes').delete().not('id','is',null);await sb.from('reglements_ecart').delete().not('id','is',null);closeModal();CG=[];IC=[];IVV=null;toast('Données réinitialisées ('+(n.articles||0)+' articles, '+(n.clients||0)+' clients, '+(n.bl||0)+' BL supprimés)');await loadAll()}catch(e){toast(e.message,1)}})}
 $('asort').onchange=renderArt;$('jv').onchange=loadJournal;
 // Clavier PC : flèches ↑↓ + Entrée dans les listes de recherche ; ↑↓ pour passer d'une quantité à l'autre
 document.addEventListener('keydown',e=>{const t=e.target;if(!t||!t.closest||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -930,10 +964,10 @@ $('hd1').value=$('hd2').value=ymd(new Date());$('hd1').onchange=$('hd2').onchang
 
 // ── Pagination (50 lignes / page) ──
 const PG={},PGS=50;
-function pgSlice(k,l,sig){const p=PG[k]=PG[k]||{n:1,s:''};if(p.s!==sig){p.s=sig;p.n=1}const m=Math.max(1,Math.ceil(l.length/PGS));p.n=Math.min(Math.max(1,p.n),m);return l.slice((p.n-1)*PGS,p.n*PGS)}
-function pgBar(k,t){const p=PG[k]||{n:1},m=Math.max(1,Math.ceil(t/PGS));if(m<2)return '';return `<div class="bar" style="justify-content:center;margin-top:10px"><button class="btn s sm" data-act="pg" data-k="${k}" data-d="-1" ${p.n<=1?'disabled':''}>◀ Préc.</button><span class="mut">Page ${p.n} / ${m} · ${t} lignes</span><button class="btn s sm" data-act="pg" data-k="${k}" data-d="1" ${p.n>=m?'disabled':''}>Suiv. ▶</button></div>`}
+function pgSlice(k,l,sig,sz=PGS){const p=PG[k]=PG[k]||{n:1,s:''};if(p.s!==sig){p.s=sig;p.n=1}const m=Math.max(1,Math.ceil(l.length/sz));p.n=Math.min(Math.max(1,p.n),m);return l.slice((p.n-1)*sz,p.n*sz)}
+function pgBar(k,t,sz=PGS){const p=PG[k]||{n:1},m=Math.max(1,Math.ceil(t/sz));if(m<2)return '';return `<div class="bar" style="justify-content:center;margin-top:10px"><button class="btn s sm" data-act="pg" data-k="${k}" data-d="-1" ${p.n<=1?'disabled':''}>◀ Préc.</button><span class="mut">Page ${p.n} / ${m} · ${t} lignes</span><button class="btn s sm" data-act="pg" data-k="${k}" data-d="1" ${p.n>=m?'disabled':''}>Suiv. ▶</button></div>`}
 Object.assign(A,{
-  pg:d=>{PG[d.k].n+=+d.d;({hist:renderHist,art:renderArt,cli:renderCli})[d.k]()},
+  pg:d=>{PG[d.k].n+=+d.d;({hist:renderHist,art:renderArt,cli:renderCli,cgh:chgRender,cgi:chgRender,ac:chgRender})[d.k]()},
   geoloc:()=>{if(!navigator.geolocation)return toast('Géolocalisation indisponible',1);navigator.geolocation.getCurrentPosition(p=>{$('c_localisation').value=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);toast('Position enregistrée dans la fiche')},e=>toast('Position refusée ou indisponible',1),{enableHighAccuracy:true,timeout:15000})},
   ivall:()=>{const have=new Set(IC.map(c=>c.id));SV.filter(s=>s.vendeur_id===IVV&&s.qte>0&&!have.has(s.article_id)).forEach(s=>IC.push({id:s.article_id,qte:0}));ivRender()}
 });
@@ -942,17 +976,68 @@ Object.assign(A,{
 let IVLAST=null;
 function tkPrint(w,esc,html){if(pmode()==='rawbt')return rawbt(esc());if(!w&&!BT?.dev&&btSaved())return btRestore().then(()=>tkPrint(1,esc,html));if(BT?.dev)return btSend(esc()).catch(btErr);$('tk').innerHTML=html();pr()}
 const tkL=(a,b)=>`<div class="r"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
-const bsEsc=(c,W)=>escp(W,({T,C,H,L,B})=>{const R=c.lignes||[];B(hdr(),'h');C([27,97,1,27,69,1]);T('BON DE SORTIE');T(c.numero);C([27,69,0]);T(fdate(c.date_bon||c.created_at));C([27,97,0]);T('Vendeur : '+c.vendeur);if(c.immatriculation)T('Camion : '+c.immatriculation);T(H);
-  R.forEach(l=>{const z=wrap(lnm(l),W-8);z.forEach((x,i)=>i<z.length-1?T(x):L(x,r3(l.qte)))});T(H);C([27,69,1]);L('TOTAL PIECES',r3(S(R,l=>Number(l.qte))));C([27,69,0]);if((c.total_camion||[]).length){T(H);T('TOTAL DANS LE CAMION :');c.total_camion.forEach(l=>{const z=wrap(lnm(l),W-8);z.forEach((x,i)=>i<z.length-1?T(x):L(x,r3(l.qte)))})}if(c.note)T(c.note);T('');T('Signature vendeur :')});
-function bsTick(c,w){if(!c)return;tkPrint(w,()=>bsEsc(c,pw()),()=>{const R=c.lignes||[];return `${wl(hdr(),'h')}<h2>BON DE SORTIE</h2><p class="c">${esc(c.numero)}<br>${fdate(c.date_bon||c.created_at)}</p><p>Vendeur : ${esc(c.vendeur)}${c.immatriculation?'<br>Camion : '+esc(c.immatriculation):''}</p><hr>`+R.map(l=>tkL(lnm(l),r3(l.qte))).join('')+'<hr>'+`<div class="r t"><span>TOTAL PIÈCES</span><span>${r3(S(R,l=>Number(l.qte)))}</span></div>`+((c.total_camion||[]).length?'<hr><p><b>TOTAL DANS LE CAMION :</b></p>'+c.total_camion.map(l=>tkL(lnm(l),r3(l.qte))).join(''):'')+(c.note?`<p>${esc(c.note)}</p>`:'')+'<p><br>Signature vendeur :<br><br></p>'})}
-const ivEsc=(i,W)=>escp(W,({T,C,H,L,B})=>{const v=i.ventes||{},k=i.caisse||{},a=k.attendu||{},r=k.remis||{},e=k.ecart||{};B(hdr(),'h');C([27,97,1,27,69,1]);T('CLOTURE DE CAISSE');C([27,69,0]);T(i.vendeur||'');T(dt(i.created_at));C([27,97,0]);T(H);
+const bsEsc=(c,W)=>escp(W,({T,C,H,L,B})=>{const R=camion(c);B(hdr(),'h');C([27,97,1,27,69,1]);T('BON DE SORTIE');T(c.numero);C([27,69,0]);T(fdate(c.date_bon||c.created_at));C([27,97,0]);T('Vendeur : '+c.vendeur);if(c.immatriculation)T('Camion : '+c.immatriculation);T(H);
+  R.forEach(l=>{const z=wrap(lnm(l),W-8);z.forEach((x,i)=>i<z.length-1?T(x):L(x,r3(l.qte)))});T(H);C([27,69,1]);L('TOTAL PIECES',r3(S(R,l=>Number(l.qte))));C([27,69,0]);if(c.note)T(c.note);T('');T('Signature vendeur :')});
+function bsTick(c,w){if(!c)return;tkPrint(w,()=>bsEsc(c,pw()),()=>{const R=camion(c);return `${wl(hdr(),'h')}<h2>BON DE SORTIE</h2><p class="c">${esc(c.numero)}<br>${fdate(c.date_bon||c.created_at)}</p><p>Vendeur : ${esc(c.vendeur)}${c.immatriculation?'<br>Camion : '+esc(c.immatriculation):''}</p><hr>`+R.map(l=>tkL(lnm(l),r3(l.qte))).join('')+'<hr>'+`<div class="r t"><span>TOTAL PIÈCES</span><span>${r3(S(R,l=>Number(l.qte)))}</span></div>`+(c.note?`<p>${esc(c.note)}</p>`:'')+'<p><br>Signature vendeur :<br><br></p>'})}
+const ivEsc=(i,W)=>escp(W,({T,C,H,L,B})=>{const x=i._x||{ac:{e:0,c:0},pay:[]},am=x.ac.e+x.ac.c;const v=i.ventes||{},k=i.caisse||{},a=k.attendu||{},r=k.remis||{},e=k.ecart||{};B(hdr(),'h');C([27,97,1,27,69,1]);T('CLOTURE DE CAISSE');C([27,69,0]);T(i.vendeur||'');T(dt(i.created_at));C([27,97,0]);T(H);
   L('Ventes espèces',fmt(v.especes||0));L('Ventes chèque',fmt(v.cheque||0));L('Ventes crédit',fmt(v.credit||0));
-  if(k.commission!==undefined){T(H);L('Total encaissé',fmt(k.encaisse));L('Commission '+k.taux+'%',fmt(k.commission));C([27,69,1]);L('A REMETTRE',fmt(k.a_remettre));C([27,69,0])}
-  if(k.attendu){T(H);L('Espèces attendu',fmt(a.especes));L('Espèces remis',fmt(r.especes));L('Écart espèces',fmt(e.especes));L('Chèques attendu',fmt(a.cheque));L('Chèques remis',fmt(r.cheque));L('Écart chèques',fmt(e.cheque))}
-  T(H);T('Stock : chargé / compté / écart');(i.lignes||[]).forEach(l=>{wrap(lnm(l),W).forEach(x=>T(x));L('',r3(l.theorique)+' / '+r3(l.compte)+' / '+r3(l.ecart))});T(H);C([27,69,1]);L('Écart stock (PV)',fmt(i.ecart_valeur));C([27,69,0]);T('');T('Signature :')});
-function ivTick(i,w){if(!i)return;tkPrint(w,()=>ivEsc(i,pw()),()=>{const v=i.ventes||{},k=i.caisse||{},a=k.attendu||{},r=k.remis||{},e=k.ecart||{};return `${wl(hdr(),'h')}<h2>CLÔTURE DE CAISSE</h2><p class="c">${esc(i.vendeur)}<br>${dt(i.created_at)}</p><hr>`+tkL('Ventes espèces',fmt(v.especes||0))+tkL('Ventes chèque',fmt(v.cheque||0))+tkL('Ventes crédit',fmt(v.credit||0))
-  +(k.commission!==undefined?'<hr>'+tkL('Total encaissé',fmt(k.encaisse))+tkL('Commission '+k.taux+'%',fmt(k.commission))+`<div class="r t"><span>À REMETTRE</span><span>${fmt(k.a_remettre)}</span></div>`:'')+(k.attendu?'<hr>'+tkL('Espèces attendu',fmt(a.especes))+tkL('Espèces remis',fmt(r.especes))+tkL('Écart espèces',fmt(e.especes))+tkL('Chèques attendu',fmt(a.cheque))+tkL('Chèques remis',fmt(r.cheque))+tkL('Écart chèques',fmt(e.cheque)):'')
-  +'<hr><p>Stock : chargé / compté / écart</p>'+(i.lignes||[]).map(l=>tkL(lnm(l),r3(l.theorique)+' / '+r3(l.compte)+' / '+r3(l.ecart))).join('')+'<hr>'+`<div class="r t"><span>Écart stock (PV)</span><span>${fmt(i.ecart_valeur)}</span></div><p><br>Signature :<br><br></p>`})}
+  if(k.commission!==undefined){T(H);L('Total encaissé',fmt(k.encaisse));L('Commission '+k.taux+'%',fmt(k.commission));L('Acomptes deja recus',fmt(am));C([27,69,1]);L('A REMETTRE',fmt(k.a_remettre-am));C([27,69,0])}
+  if(k.attendu){T(H);L('Espèces attendu',fmt(a.especes));L('Acompte espèces',fmt(x.ac.e));L('Espèces remis',fmt(r.especes-x.ac.e));L('Écart espèces',fmt(e.especes));L('Chèques attendu',fmt(a.cheque));L('Acompte chèques',fmt(x.ac.c));L('Chèques remis',fmt(r.cheque-x.ac.c));L('Écart chèques',fmt(e.cheque))}
+  T(H);T('Stock : chargé / compté / écart');(i.lignes||[]).forEach(l=>{wrap(lnm(l),W).forEach(x=>T(x));L('',r3(l.theorique)+' / '+r3(l.compte)+' / '+r3(l.ecart))});T(H);C([27,69,1]);L('Écart stock (PV)',fmt(i.ecart_valeur));C([27,69,0]);if(i.ecart_valeur<0){L('Ecart regle',fmt(S(x.pay,y=>y.montant)));L('Reste a payer',fmt(ecReste(i)))}T('');T('Signature :')});
+function ivTick(i,w){if(!i)return;tkPrint(w,()=>ivEsc(i,pw()),()=>{const x=i._x||{ac:{e:0,c:0},pay:[]},am=x.ac.e+x.ac.c;const v=i.ventes||{},k=i.caisse||{},a=k.attendu||{},r=k.remis||{},e=k.ecart||{};return `${wl(hdr(),'h')}<h2>CLÔTURE DE CAISSE</h2><p class="c">${esc(i.vendeur)}<br>${dt(i.created_at)}</p><hr>`+tkL('Ventes espèces',fmt(v.especes||0))+tkL('Ventes chèque',fmt(v.cheque||0))+tkL('Ventes crédit',fmt(v.credit||0))
+  +(k.commission!==undefined?'<hr>'+tkL('Total encaissé',fmt(k.encaisse))+tkL('Commission '+k.taux+'%',fmt(k.commission))+tkL('Acomptes déjà reçus',fmt(am))+`<div class="r t"><span>À REMETTRE</span><span>${fmt(k.a_remettre-am)}</span></div>`:'')+(k.attendu?'<hr>'+tkL('Espèces attendu',fmt(a.especes))+tkL('Acompte espèces',fmt(x.ac.e))+tkL('Espèces remis',fmt(r.especes-x.ac.e))+tkL('Écart espèces',fmt(e.especes))+tkL('Chèques attendu',fmt(a.cheque))+tkL('Acompte chèques',fmt(x.ac.c))+tkL('Chèques remis',fmt(r.cheque-x.ac.c))+tkL('Écart chèques',fmt(e.cheque)):'')
+  +'<hr><p>Stock : chargé / compté / écart</p>'+(i.lignes||[]).map(l=>tkL(lnm(l),r3(l.theorique)+' / '+r3(l.compte)+' / '+r3(l.ecart))).join('')+'<hr>'+`<div class="r t"><span>Écart stock (PV)</span><span>${fmt(i.ecart_valeur)}</span></div>`+(i.ecart_valeur<0?tkL('Écart réglé',fmt(S(x.pay,y=>y.montant)))+tkL('Reste à payer',fmt(ecReste(i))):'')+`<p><br>Signature :<br><br></p>`})}
 Object.assign(A,{cgtick:d=>bsTick(CH.find(x=>x.id===d.id)),ivtick:d=>ivTick(IV.find(x=>x.id===d.id)||IVLAST)});
+// ── Acompte Rendu (espèces / chèques remis par le vendeur en cours de tournée) ──
+let AC=[],ACERR='',ACEDIT=null,acSeen=new Set();
+const camion=c=>{const L=c.lignes||[];let T=c.total_camion||[];
+  if(!T.length&&c.statut==='en_attente'){const m=new Map();SV.filter(x=>x.vendeur_id===c.vendeur_id&&x.qte>0).forEach(x=>{const a=nmA(x.article_id);m.set(x.article_id,{id:x.article_id,reference:a.reference,designation:a.designation,qte:Number(x.qte)})});
+    L.forEach(l=>{const e=m.get(l.id);if(e)e.qte=r3(e.qte+Number(l.qte));else m.set(l.id,{...l,qte:Number(l.qte)})});T=[...m.values()]}
+  if(!T.length)return L;
+  return T.map(l=>({...l,pv:l.pv??L.find(x=>x.id===l.id)?.pv??nmA(l.id).prix_vente??0}))};
+async function acLoad(){try{AC=await rd(sb.from('acomptes').select('*').order('created_at',{ascending:false}).limit(200));ACERR=''}
+  catch(e){AC=[];ACERR=isNet(e)?'Connexion internet requise':'Acompte indisponible : exécutez le script supabase-acompte.sql ('+e.message+')'}}
+function acRender(){const adm=isAdmin();$('ac_title').textContent='💵 Acompte Rendu';
+  if(adm){const cur=$('ac_v').value;$('ac_v').innerHTML=VND.map(v=>`<option value="${v.id}">${esc(v.nom)}</option>`).join('')||'<option value="">Aucun vendeur en mode chargement</option>';if(cur)$('ac_v').value=cur}
+  const L=[...AC].sort((a,b)=>(a.statut==='en_attente'?0:1)-(b.statut==='en_attente'?0:1));
+  $('ac_l').innerHTML=ACERR?`<p class="neg">${esc(ACERR)}</p>`:L.length?pgSlice('ac',L,'',5).map(x=>{const p=x.statut==='en_attente';return `<div class="pi"><div class="pn"><b>${adm?esc(x.vendeur):fd(x.date_op)}</b> ${p?'<span class="neg">⏳ à valider</span>':'✅ validé'}<small>${adm?fd(x.date_op)+' · ':''}Espèces ${fmt(x.especes)} · Chèques ${fmt(x.cheque)}</small></div>${p&&adm?`<button class="btn s sm" data-act="acedit" data-id="${x.id}" title="Modifier">✏️</button> <button class="btn r sm" data-act="acdel" data-id="${x.id}" title="Supprimer">🗑️</button>`:''}${p&&x.vendeur_id===me.id?` <button class="btn g sm" data-act="acok" data-id="${x.id}">✅ Valider</button>`:''}</div>`}).join('')+pgBar('ac',L.length,5):'<p class="mut">Aucun acompte</p>'}
+function acReset(){ACEDIT=null;$('ac_d').value=ymd(new Date());$('ac_e').value=$('ac_c').value=0;$('ac_btn').textContent='✅ Confirmer';$('ac_cancel').style.display='none'}
+async function acSave(){const v=$('ac_v').value,d=$('ac_d').value,e=r3(num($('ac_e').value)),c=r3(num($('ac_c').value));
+  if(!v)return toast('Choisissez un vendeur',1);if(!d)return toast("Choisissez la date de l'opération",1);if(e<0||c<0||!(e+c>0))return toast('Saisissez un montant espèces ou chèques',1);
+  const nom=VND.find(x=>x.id===v)?.nom||'';
+  if(!confirm((ACEDIT?'Modifier':'Confirmer')+" l'acompte de "+nom+' ?\nEspèces : '+fmt(e)+'\nChèques : '+fmt(c)))return;
+  const row={vendeur_id:v,vendeur:nom,date_op:d,especes:e,cheque:c};
+  try{if(ACEDIT){const r=await rd(sb.from('acomptes').update(row).eq('id',ACEDIT).eq('statut','en_attente').select());if(!r.length){acReset();chgLoad();return toast('Déjà validé par le vendeur : modification impossible',1)}}
+    else await rd(sb.from('acomptes').insert(row));
+    acReset();toast('Acompte envoyé au vendeur pour validation');chgLoad()}catch(x){toast(x.message,1)}}
+async function acValider(id){const x=AC.find(a=>a.id===id);if(!x)return;
+  if(!confirm('Valider cet acompte du '+fd(x.date_op)+' ?\nEspèces : '+fmt(x.especes)+'\nChèques : '+fmt(x.cheque)))return;
+  try{await rd(sb.rpc('valider_acompte',{p_id:x.id,p_especes:x.especes,p_cheque:x.cheque}));toast('Acompte validé')}catch(e){toast(e.message,1)}
+  await acNotif();if($('p_chg').classList.contains('on'))chgLoad()}
+// Notification chez le vendeur : bandeau + pastille sur l'onglet Chargement (vérification toutes les 30 s)
+async function acNotif(){if(!me||isAdmin()||!navigator.onLine)return;
+  let l;try{l=await rd(sb.from('acomptes').select('*').eq('vendeur_id',me.id).eq('statut','en_attente').order('created_at'))}catch{return}
+  l.forEach(x=>{const i=AC.findIndex(a=>a.id===x.id);if(i<0)AC.unshift(x);else AC[i]=x});
+  const nouveau=l.some(x=>!acSeen.has(x.id));acSeen=new Set(l.map(x=>x.id));
+  const b=$('ac_alert');b.hidden=!l.length;
+  b.innerHTML=l.map(x=>`<div class="bar" style="margin:4px 0"><span style="flex:1">🔔 <b>Acompte à valider</b> (${fd(x.date_op)}) : espèces ${fmt(x.especes)} · chèques ${fmt(x.cheque)}</span><button class="btn g sm" data-act="acok" data-id="${x.id}">✅ Valider</button></div>`).join('');
+  const n=document.querySelector('.nb[data-go="chg"]');if(n)n.textContent=TABS.chg+(l.length?' 🔴 '+l.length:'');
+  if(nouveau){toast('🔔 Nouvel acompte à valider');navigator.vibrate?.(200)}}
+// Acomptes validés depuis la dernière clôture du vendeur
+async function acSolde(v){try{const last=(await rd(sb.from('inventaires_vendeur').select('created_at').eq('vendeur_id',v).order('created_at',{ascending:false}).limit(1)))[0]?.created_at;
+    const l=await rd(sb.from('acomptes').select('*').eq('vendeur_id',v)),ok=l.filter(x=>x.statut==='valide'&&(!last||new Date(x.valide_le)>new Date(last)));
+    return {e:r3(S(ok,x=>x.especes)),c:r3(S(ok,x=>x.cheque)),att:l.filter(x=>x.statut==='en_attente').length}}
+  catch(e){if(/acomptes/.test(e.message||''))return {e:0,c:0,att:0};throw e}}
+const ivResume=X=>{const a=X.ac||{e:0,c:0},net=r3((X.net||0)-a.e-a.c);return bloc('💰 Montant à remettre',kv('Encaissé',fmt(X.enc||0))+kv('Commission '+(X.tx||0)+'%','− '+fmt(X.com||0))+kv('Acomptes déjà reçus','− '+fmt(a.e+a.c))+kv('Reste à remettre',fmt(net),net<0?'neg':'')+kv('dont espèces',fmt(r3((X.e||0)-a.e)))+kv('dont chèques',fmt(r3((X.c||0)-a.c))))+(a.att?`<p class="neg">⚠️ ${a.att} acompte(s) en attente de validation</p>`:'')};
+// ── Plages de dates (bons de chargement, clôtures) ──
+function ivQuery(){let q=sb.from('inventaires_vendeur').select('*').order('created_at',{ascending:false}).limit(300);const a=$('ivf1').value,b=$('ivf2').value;
+  if(a)q=q.gte('created_at',new Date(a+'T00:00:00').toISOString());if(b)q=q.lte('created_at',new Date(b+'T23:59:59.999').toISOString());return q}
+{const j=n=>ymd(new Date(Date.now()-n*864e5));$('cgf1').value=j(6);$('ivf1').value=j(29)}
+$('cgf1').onchange=$('cgf2').onchange=chgRender;$('ivf1').onchange=$('ivf2').onchange=chgLoad;$('ac_d').value=ymd(new Date());
+Object.assign(A,{ecpay:lockAct('ecpay',d=>ecPay(d.id)),ecdel:async d=>{if(!confirm('Annuler ce règlement ?'))return;try{await rd(sb.from('reglements_ecart').delete().eq('id',d.id));await ivView(ivFind(d.inv));chgRender()}catch(e){toast(e.message,1)}},acsave:lockAct('acsave',acSave),accancel:acReset,acok:d=>acValider(d.id),
+  acedit:d=>{const x=AC.find(a=>a.id===d.id);if(!x)return;ACEDIT=x.id;$('ac_v').value=x.vendeur_id;$('ac_d').value=x.date_op;$('ac_e').value=x.especes;$('ac_c').value=x.cheque;$('ac_btn').textContent='💾 Enregistrer la modification';$('ac_cancel').style.display='';$('ac_title').scrollIntoView({behavior:'smooth'})},
+  acdel:async d=>{if(!confirm('Supprimer cet acompte non validé ?'))return;try{await rd(sb.from('acomptes').delete().eq('id',d.id).eq('statut','en_attente'));acReset();chgLoad()}catch(e){toast(e.message,1)}},
+  cgfall:()=>{$('cgf1').value=$('cgf2').value='';chgRender()},ivfall:()=>{$('ivf1').value=$('ivf2').value='';chgLoad()}});
+setInterval(acNotif,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)acNotif()});
 </script>
 </body></html>
