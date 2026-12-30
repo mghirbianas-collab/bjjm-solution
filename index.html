@@ -188,7 +188,7 @@ tr:hover td{background:#f8fafc}
 <button class="btn g" style="width:100%;padding:11px;margin-top:4px">Se connecter</button></form></div></div>
 
 <div id="app" hidden>
-<div class="topnav"><b>🧾 BJJM <small style="font-size:10px;font-weight:500;color:#94a3b8">v12</small></b>
+<div class="topnav"><b>🧾 BJJM <small style="font-size:10px;font-weight:500;color:#94a3b8">v13</small></b>
 <button class="nb" data-go="cmd">➕ Vente</button><button class="nb" data-go="hist">📋 BL</button><button class="nb" data-go="art">📦 Articles</button><button class="nb" data-go="cli">👥 Clients</button><button class="nb" data-go="jr">📒 Journal</button><button class="nb" data-go="chg">🚚 Chargement</button><button class="nb adm" data-go="stk">📲 Stock</button><button class="nb adm" data-go="usr">⚙️ Admin</button>
 <span id="who"></span><button class="nb" id="inst" data-act="install" hidden>📲 Installer</button><button class="nb" id="net" data-act="sync" title="État du réseau — toucher pour synchroniser">🟢 En ligne</button><button class="nb" id="btb" data-act="btpair" title="Connecter l&#39;imprimante Bluetooth">🖨️</button><button class="nb" data-act="refresh">🔄</button><button class="nb" data-act="logout">Quitter</button></div>
 
@@ -210,7 +210,7 @@ tr:hover td{background:#f8fafc}
 <div id="p_rel" class="page"><div class="card"><div class="bar"><h3 id="rt">📄 Relevé client</h3><button class="btn s sm" data-go="cli">← Clients</button></div>
 <div class="bar"><label>Du <input type="date" id="rd1" style="width:150px"></label><label>Au <input type="date" id="rd2" style="width:150px"></label>
 <button class="btn s sm" data-act="rp" data-d="all">Tout</button><button class="btn s sm" data-act="rp" data-d="m">Ce mois</button><button class="btn s sm" data-act="rp" data-d="30">30 jours</button><button class="btn s sm" data-act="rp" data-d="y">Cette année</button></div>
-<div class="bar"><button class="btn g sm" data-act="rpdf">📄 PDF</button><button class="btn g sm" data-act="rsend">💬 Envoyer</button><button class="btn s sm" data-act="rtk">🖨️ Ticket</button></div><div id="rel"></div></div></div>
+<div class="bar"><button class="btn g sm" data-act="rpdf">📄 PDF</button><button class="btn g sm" data-act="rsend">💬 Envoyer</button><button class="btn s sm" data-act="rtk">🖨️ Ticket</button></div><div id="rel"></div><div id="rel_rg"></div></div></div>
 <div id="p_stk" class="page"><div class="card"><h3>📲 Entrée de stock (type PDA)</h3>
 <select id="smode"><option value="ajout">➕ Entrée de stock : les quantités s&#39;ajoutent au stock</option><option value="inventaire">📋 Inventaire : les quantités remplacent le stock</option></select>
 <div style="display:flex;gap:6px;margin-top:8px"><div class="dd-wrap" style="flex:1"><input id="sq" placeholder="Scannez, ou cherchez par référence / désignation…" autocomplete="off"><div id="ddq" class="dd" hidden></div></div><button class="btn g" data-act="scan" data-t="stk" title="Scanner avec la caméra">📷</button></div>
@@ -320,7 +320,7 @@ async function start(u){
   if(data&&data.actif===false){try{await sb.auth.signOut()}catch{}return toast("Compte désactivé : contactez l'administrateur",1)}
   QUEUE=(await IDB.get('queue').catch(()=>null))||[];
   $('login').hidden=true;$('app').hidden=false;document.body.classList.toggle('admin',isAdmin());
-  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v12';btRestore();applyTabs();go(Object.keys(TABS).find(tabOk)||'hist');cart();await loadAll();chkChg();acNotif()}
+  $('who').textContent=me.nom+(isAdmin()?' · admin':' · utilisateur')+' · v13';btRestore();applyTabs();go(Object.keys(TABS).find(tabOk)||'hist');cart();await loadAll();chkChg();acNotif()}
 (async()=>{let r={};try{r=await sb.auth.getSession()}catch(e){r={error:e}}
   if(r.data?.session)return start(r.data.session.user);
   const u=await IDB.get('user').catch(()=>null);if(u&&(!navigator.onLine||isNet(r.error)))start(u)})();
@@ -565,7 +565,7 @@ function cliModal(c){modal(c?'Fiche client':'Nouveau client',CF.map(([k,l])=>`<d
   if(error)return toast(error.code==='23505'?'Ce nom, ce code ou ce matricule fiscal existe déjà':error.message,1);closeModal();toast('Enregistré');loadAll()});
   const cwf=()=>{const v=$('c_code').value.trim(),m=norm($('c_matricule_fiscal').value).trim(),a=v&&clients.find(x=>x.id!==c?.id&&norm(x.code).trim()===norm(v)),b=m&&clients.find(x=>x.id!==c?.id&&norm(x.matricule_fiscal).trim()===m);
     $('cw').textContent=a?'⚠️ Ce code existe déjà : '+a.nom:b?'⚠️ Ce matricule fiscal existe déjà : '+b.nom:''};$('c_code').oninput=$('c_matricule_fiscal').oninput=cwf;cwf()}
-function regModal(c){modal('Règlement — '+c.nom,`<p class="mut">Solde actuel : <b>${fmt(c.solde)}</b></p><div class="fg"><label>Montant reçu (DT)</label><input id="r_m" type="number" step="0.001" value="${c.solde>0?r3(c.solde):''}"></div><div class="fg"><label>Mode</label><select id="r_t"><option value="especes">💵 Espèces</option><option value="cheque">🧾 Chèque</option></select></div><div class="fg"><label>Note (n° de chèque…)</label><input id="r_n"></div>`,async()=>{
+function regModal(c){modal('Règlement — '+c.nom,`<p class="mut">Solde actuel : <b>${fmt(c.solde)}</b></p><div class="fg"><label>Montant reçu (DT)</label><input id="r_m" type="number" step="0.001" value="${c.solde>0?r3(c.solde):''}"></div><div class="fg"><label>Mode</label><select id="r_t"><option value="especes">💵 Espèces</option><option value="cheque">🧾 Chèque</option></select></div><div class="fg"><label>Note (n° de chèque…)</label><input id="r_n"></div><p class="mut">Erreur de saisie ? <button class="btn s sm" data-act="rel" data-id="${c.id}" onclick="closeModal()">✏️ Corriger un règlement</button></p>`,async()=>{
   const m=num($('r_m').value);if(!(m>0))return toast('Montant invalide',1);if(m>c.solde&&!confirm('Le montant dépasse le solde du client. Continuer ?'))return;
   const row={id:uid(),client_id:c.id,montant:m,mode:$('r_t').value,note:$('r_n').value.trim(),vendeur:me.nom,created_at:new Date().toISOString()};
   let error=null;if(!navigator.onLine)error={message:'offline'};else error=(await sb.from('reglements').insert(row)).error;
@@ -693,9 +693,35 @@ function relOpen(d){REL={c:clients.find(x=>x.id===d.id),bl:[],rg:[]};$('rd1').va
 async function relLoad(){const c=REL.c;$('rt').textContent='📄 Relevé : '+c.nom;
   try{if(!navigator.onLine)throw new Error('offline');
     const pg=async tb=>{let r=[],i=0;for(;;){const d=await rd(sb.from(tb).select('*').eq('client_id',c.id).order('created_at').range(i,i+999));r=r.concat(d);if(d.length<1000)return r;i+=1000}};
-    REL.bl=await pg('bl');REL.rg=await pg('reglements');REL.local=false}
+    REL.bl=await pg('bl');REL.rg=await pg('reglements');REL.local=false;REL.lock=await rgLock()}
   catch(e){if(!isNet(e))return toast(e.message,1);REL.bl=bls.filter(b=>b.client_id===c.id);REL.rg=QUEUE.filter(q=>q.type==='reg'&&q.row.client_id===c.id).map(q=>q.row);REL.local=true}
   renderRel()}
+// ── Règlements : modification / suppression avant clôture ou acompte validé ──
+async function rgLock(){if(isAdmin())return '';
+  const [i,a]=await Promise.all([rd(sb.from('inventaires_vendeur').select('created_at').eq('vendeur_id',me.id).order('created_at',{ascending:false}).limit(1)),rd(sb.from('acomptes').select('valide_le').eq('vendeur_id',me.id).eq('statut','valide').order('valide_le',{ascending:false}).limit(1))]);
+  return [i[0]?.created_at,a[0]?.valide_le].filter(Boolean).sort((x,y)=>new Date(x)-new Date(y)).pop()||''}
+const rgQ=id=>QUEUE.find(q=>q.type==='reg'&&q.row.id===id);
+const rgOk=r=>!!rgQ(r.id)||isAdmin()||(r.vendeur_id===me.id&&(!REL.lock||new Date(r.created_at)>new Date(REL.lock)));
+function rgRender(){const l=REL.c?[...REL.rg].reverse():[];
+  $('rel_rg').innerHTML=l.length?'<h3 style="margin-top:14px">💵 Règlements</h3>'+l.map(r=>`<div class="pi"><div class="pn"><b>${fmt(r.montant)}</b> · ${MT[r.mode]||esc(r.mode)}<small>${dt(r.created_at)}${r.vendeur?' · '+esc(r.vendeur):''}${r.note?' · '+esc(r.note):''}</small></div>${rgOk(r)?`<button class="btn s sm" data-act="rgedit" data-id="${r.id}" title="Modifier">✏️</button> <button class="btn r sm" data-act="rgdel" data-id="${r.id}" title="Supprimer">🗑️</button>`:'<span title="Clôturé ou acompte validé : non modifiable">🔒</span>'}</div>`).join(''):''}
+const RG_NON='Modification impossible : clôture ou acompte déjà validé';
+async function rgHorsLigne(r,row){const i=QUEUE.findIndex(q=>q.type==='reg'&&q.row.id===r.id);if(i<0)return false;
+  REL.c.solde=r3(Number(REL.c.solde)+Number(r.montant)-(row?row.montant:0));if(row)Object.assign(QUEUE[i].row,row);else QUEUE.splice(i,1);
+  await saveQ();await saveLocal();netUI();REL.rg=row?REL.rg:REL.rg.filter(x=>x.id!==r.id);renderCli();renderRel();return true}
+async function rgFin(msg){toast(msg);await loadAll();REL.c=clients.find(x=>x.id===REL.c.id)||REL.c;await relLoad()}
+function rgEdit(id){const r=REL.rg.find(x=>x.id===id);if(!r||!rgOk(r))return toast(RG_NON,1);
+  modal('Modifier le règlement — '+REL.c.nom,`<div class="fg"><label>Montant reçu (DT)</label><input id="r_m" type="number" step="0.001" min="0" value="${r3(r.montant)}" inputmode="decimal"></div><div class="fg"><label>Mode</label><select id="r_t"><option value="especes">💵 Espèces</option><option value="cheque" ${r.mode==='cheque'?'selected':''}>🧾 Chèque</option></select></div><div class="fg"><label>Note (n° de chèque…)</label><input id="r_n" value="${esc(r.note||'')}"></div>`,async()=>{
+    const row={montant:r3(num($('r_m').value)),mode:$('r_t').value,note:$('r_n').value.trim()};if(!(row.montant>0))return toast('Montant invalide',1);
+    if(syncing)return toast('Synchronisation en cours : réessayez',1);
+    if(rgQ(id)){await rgHorsLigne(r,row);closeModal();return toast('Règlement modifié')}
+    if(!navigator.onLine)return toast('Connexion internet requise',1);
+    try{const x=await rd(sb.from('reglements').update(row).eq('id',id).select());closeModal();if(!x.length){toast(RG_NON,1);return relLoad()}await rgFin('Règlement modifié')}catch(e){toast(e.message,1)}})}
+async function rgDel(id){const r=REL.rg.find(x=>x.id===id);if(!r||!rgOk(r))return toast(RG_NON,1);
+  if(!confirm('Supprimer le règlement de '+fmt(r.montant)+' ?'))return;
+  if(syncing)return toast('Synchronisation en cours : réessayez',1);
+  if(await rgHorsLigne(r))return toast('Règlement supprimé');
+  if(!navigator.onLine)return toast('Connexion internet requise',1);
+  try{const x=await rd(sb.from('reglements').delete().eq('id',id).select());if(!x.length){toast(RG_NON,1);return relLoad()}await rgFin('Règlement supprimé')}catch(e){toast(e.message,1)}}
 function relRange(d){const n=new Date(),a=$('rd1'),b=$('rd2');if(d.d==='all')a.value=b.value='';
   else{b.value=ymd(n);a.value=d.d==='m'?ymd(new Date(n.getFullYear(),n.getMonth(),1)):d.d==='y'?ymd(new Date(n.getFullYear(),0,1)):ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()-29))}renderRel()}
 function relData(){if(!REL.c)return null;const mv=[];
@@ -705,7 +731,7 @@ function relData(){if(!REL.c)return null;const mv=[];
   const f=$('rd1').value,t=$('rd2').value,day=m=>ymd(new Date(m.d)),rows=mv.filter(m=>(!f||day(m)>=f)&&(!t||day(m)<=t)),
     before=f?mv.filter(m=>day(m)<f).pop():null,open=rows.length?r3(rows[0].s-rows[0].deb+rows[0].cre):(before?before.s:0),deb=r3(S(rows,m=>m.deb)),cre=r3(S(rows,m=>m.cre));
   return {c:REL.c,from:f,to:t,rows,open,deb,cre,close:rows.length?rows[rows.length-1].s:open,solde:Number(REL.c.solde)}}
-function renderRel(){const R=relData();if(!R)return;const n=v=>v?fmt(v):'';
+function renderRel(){const R=relData();if(!R)return;rgRender();const n=v=>v?fmt(v):'';
   $('rel').innerHTML=(REL.local?'<p class="mut" style="color:#b45309">⚠️ Hors ligne : données partielles (derniers BL chargés et règlements en attente).</p>':'')
   +`<p class="mut">${esc(relPer(R))}</p><div class="kp"><div>Solde actuel<b class="${R.solde>0?'neg':''}">${fmt(R.solde)}</b></div><div>Total débit (période)<b>${fmt(R.deb)}</b></div><div>Total crédit (période)<b>${fmt(R.cre)}</b></div><div>Solde fin de période<b>${fmt(R.close)}</b></div></div>`
   +table(['Date','Opération','Débit','Crédit','Solde'],[...(R.from?[`<tr style="background:#f8f9fa"><td></td><td><i>Solde reporté</i></td><td></td><td></td><td class="nw">${fmt(R.open)}</td></tr>`]:[]),
@@ -1034,7 +1060,7 @@ function ivQuery(){let q=sb.from('inventaires_vendeur').select('*').order('creat
   if(a)q=q.gte('created_at',new Date(a+'T00:00:00').toISOString());if(b)q=q.lte('created_at',new Date(b+'T23:59:59.999').toISOString());return q}
 {const j=n=>ymd(new Date(Date.now()-n*864e5));$('cgf1').value=j(6);$('ivf1').value=j(29)}
 $('cgf1').onchange=$('cgf2').onchange=chgRender;$('ivf1').onchange=$('ivf2').onchange=chgLoad;$('ac_d').value=ymd(new Date());
-Object.assign(A,{ecpay:lockAct('ecpay',d=>ecPay(d.id)),ecdel:async d=>{if(!confirm('Annuler ce règlement ?'))return;try{await rd(sb.from('reglements_ecart').delete().eq('id',d.id));await ivView(ivFind(d.inv));chgRender()}catch(e){toast(e.message,1)}},acsave:lockAct('acsave',acSave),accancel:acReset,acok:d=>acValider(d.id),
+Object.assign(A,{ecpay:lockAct('ecpay',d=>ecPay(d.id)),ecdel:async d=>{if(!confirm('Annuler ce règlement ?'))return;try{await rd(sb.from('reglements_ecart').delete().eq('id',d.id));await ivView(ivFind(d.inv));chgRender()}catch(e){toast(e.message,1)}},rgedit:d=>rgEdit(d.id),rgdel:d=>rgDel(d.id),acsave:lockAct('acsave',acSave),accancel:acReset,acok:d=>acValider(d.id),
   acedit:d=>{const x=AC.find(a=>a.id===d.id);if(!x)return;ACEDIT=x.id;$('ac_v').value=x.vendeur_id;$('ac_d').value=x.date_op;$('ac_e').value=x.especes;$('ac_c').value=x.cheque;$('ac_btn').textContent='💾 Enregistrer la modification';$('ac_cancel').style.display='';$('ac_title').scrollIntoView({behavior:'smooth'})},
   acdel:async d=>{if(!confirm('Supprimer cet acompte non validé ?'))return;try{await rd(sb.from('acomptes').delete().eq('id',d.id).eq('statut','en_attente'));acReset();chgLoad()}catch(e){toast(e.message,1)}},
   cgfall:()=>{$('cgf1').value=$('cgf2').value='';chgRender()},ivfall:()=>{$('ivf1').value=$('ivf2').value='';chgLoad()}});
